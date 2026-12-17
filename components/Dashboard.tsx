@@ -10,11 +10,13 @@ import { OFFICE_PLANS, formatInr } from "@/lib/pricing";
 import { OFFICE_TEMPLATES, getTemplate, type OfficeTemplate } from "@/lib/templates";
 import { clearSession, useSession } from "@/lib/session";
 import { cn } from "@/lib/utils";
+import Payouts from "./Payouts";
 import { TemplateIcon } from "./TemplateIcon";
 import { ButtonLink, Card, Container } from "./ui";
 
 /**
- * The Garage Offices dashboard: the signed-in visitor's offices with their plan and what it costs them, the setup
+ * The Garage Offices dashboard: the signed-in visitor's offices with their plan and what it costs them, their payouts
+ * (components/Payouts.tsx), the setup
  * steps for the template each office started from, and new-office setup (template → name → free Starter plan).
  * Everything shown comes from the Garage API (/auth/me) or this site's own plan and template data.
  */
@@ -124,7 +126,7 @@ export default function Dashboard() {
       ) : (
         <div className="flex flex-col gap-6">
           {owned.map((o) => (
-            <OfficeCard key={o.id} office={o} />
+            <OfficeCard key={o.id} office={o} token={session.token} />
           ))}
         </div>
       )}
@@ -164,7 +166,7 @@ function OfficeAvatar({ office }: { office: MyOffice }) {
   );
 }
 
-function OfficeCard({ office }: { office: MyOffice }) {
+function OfficeCard({ office, token }: { office: MyOffice; token: string }) {
   const plan = OFFICE_PLANS.find((p) => p.id === office.planSlug);
   const template = getTemplate(readTemplates()[office.id] || "");
   const upgrades = OFFICE_PLANS.filter((p) => plan && p.monthly > plan.monthly);
@@ -187,6 +189,8 @@ function OfficeCard({ office }: { office: MyOffice }) {
         <Stat label="Garage fee on sales" value={plan ? `${Math.round(plan.saleFee * 100)}%` : "—"} />
         <Stat label="Members" value={plan ? (plan.memberLimit ? `Up to ${plan.memberLimit}` : "Unlimited") : "—"} />
       </div>
+
+      <Payouts token={token} orgId={office.id} saleFee={plan ? plan.saleFee : null} />
 
       {template && (
         <div>

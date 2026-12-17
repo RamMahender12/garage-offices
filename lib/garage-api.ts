@@ -1,4 +1,5 @@
 import { GARAGE_API_URL } from "@/lib/links";
+import { ITEM_TYPES, type PaidOrder } from "@/lib/payouts";
 
 /** A call to the Garage API, with this site's session token when given. Throws the API's own error message. */
 export async function garageApi<T>(path: string, init: { method?: string; body?: unknown; token?: string } = {}): Promise<T> {
@@ -56,4 +57,30 @@ export async function createStarterOffice(token: string, office: { name: string;
   });
   await garageApi(`/checkout/office/${org._id}/subscribe`, { token: officeToken, body: { planSlug: "starter" } });
   return { orgId: org._id, token: officeToken };
+}
+
+/**
+ * Every paid order of an office, newest first, across its communities, courses, workshops and digital products —
+ * the founder Orders data the Garage app shows (GET /feed/founder/invoices, 100 a page).
+ * ponytail: pages through up to 1,000 orders per item type; past that the totals need a backend sum endpoint.
+ */
+export async function getPaidOrders(token: string, orgId: string): Promise<PaidOrder[]> {
+  const LIMIT = 100;
+  const MAX_PAGES = 10;
+  const perType = await Promise.all(
+    ITEM_TYPES.map(async ({ id: itemType }) => {
+      const rows: PaidOrder[] = [];
+      for (let page = 0; page < MAX_PAGES; page++) {
+        const params = new URLSearchParams({ orgId, itemType, status: "paid", limit: String(LIMIT), skip: String(page * LIMIT) });
+        const r = await garageApi<{ invoices: Omit<PaidOrder, "itemType">[]; hasMore: boolean }>(
+          `/feed/founder/invoices?${params}`,
+          { token }
+        );
+        rows.push(...r.invoices.map((i) => ({ ...i, itemType })));
+        if (!r.hasMore) break;
+      }
+      return rows;
+    })
+  );
+  return perType.flat().sort((a, b) => (b.paidAt || b.createdAt).localeCompare(a.paidAt || a.createdAt));
 }

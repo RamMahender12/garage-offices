@@ -25,6 +25,10 @@ The dashboard (`components/Dashboard.tsx`) shows:
 
 - **Your offices** (from `/auth/me`): each office's plan, its price, the Garage fee on sales and the member limit
   (from `lib/pricing.ts`), the setup steps of the template it started from, and what upgrading would change.
+- **Payouts** (`components/Payouts.tsx`): each office's paid orders from its communities, courses, workshops and
+  digital products (`/feed/founder/invoices`, the founder Orders data the Garage app shows): total sales, the last 30
+  days, the plan's Garage fee and the estimated payout, per currency, plus the latest 10 orders. The API has no
+  settlement records, so the payout is an estimate before payment-gateway charges and GST (`lib/payouts.ts`).
 - **Create an office** (`?new=1`, or when you have none yet): pick a template, name it, and it's created on the free
   Starter plan with the same calls the Garage app makes (`lib/garage-api.ts`). "Start for free" on a template page
   preselects that template.
