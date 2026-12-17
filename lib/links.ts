@@ -20,17 +20,6 @@ export const GARAGE_APP_URL = (process.env.NEXT_PUBLIC_GARAGE_APP_URL || "https:
 /** The Garage API the login popup (components/LoginDialog.tsx) sends the one-time code through. */
 export const GARAGE_API_URL = (process.env.NEXT_PUBLIC_GARAGE_API_URL || "https://test.garage.app").replace(/\/+$/, "");
 
-/**
- * After the popup has sent the code: the app's own code page (/verify), as the app's login opens it — the email, plus
- * the /login link's `redirect` and other params, which /verify follows once the code checks out.
- */
-export function verifyHref(email: string, loginHref: string): string {
-  const params = new URLSearchParams(new URL(loginHref, GARAGE_APP_URL).search);
-  params.delete("flow"); // only /login reads it
-  params.set("email", email);
-  return `${GARAGE_APP_URL}/verify?${params.toString()}`;
-}
-
 /** Office creation inside the Garage app. */
 export const CREATE_OFFICE_PATH = "/organization";
 

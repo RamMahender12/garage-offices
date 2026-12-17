@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { SIGN_IN_HREF, startFreeHref } from "@/lib/links";
+import { clearSession, useSession } from "@/lib/session";
 import { NAV_LINKS } from "./content";
 import { ButtonLink, Container } from "./ui";
 
@@ -30,6 +31,7 @@ export function OfficesWordmark({ className }: { className?: string }) {
 export default function OfficesNav() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const session = useSession();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -63,9 +65,22 @@ export default function OfficesNav() {
         </nav>
 
         <div className="hidden items-center gap-2 md:flex">
-          <ButtonLink href={SIGN_IN_HREF} variant="ghost" size="sm">
-            Sign in
-          </ButtonLink>
+          {session ? (
+            <>
+              <span className="max-w-[200px] truncate px-2 text-[13px] text-[#6b665c]">{session.email}</span>
+              <button
+                type="button"
+                onClick={clearSession}
+                className="h-9 rounded-full px-4 text-[13px] font-semibold text-[#17150f] hover:bg-[#17150f]/5"
+              >
+                Sign out
+              </button>
+            </>
+          ) : (
+            <ButtonLink href={SIGN_IN_HREF} variant="ghost" size="sm">
+              Sign in
+            </ButtonLink>
+          )}
           <ButtonLink href={startFreeHref()} size="sm">
             Start for free
           </ButtonLink>
@@ -95,9 +110,19 @@ export default function OfficesNav() {
             </Link>
           ))}
           <div className="mt-3 grid grid-cols-2 gap-3">
-            <ButtonLink href={SIGN_IN_HREF} variant="outline">
-              Sign in
-            </ButtonLink>
+            {session ? (
+              <button
+                type="button"
+                onClick={clearSession}
+                className="h-11 rounded-full border border-[#d9d1bd] bg-white text-[14px] font-semibold text-[#17150f]"
+              >
+                Sign out
+              </button>
+            ) : (
+              <ButtonLink href={SIGN_IN_HREF} variant="outline">
+                Sign in
+              </ButtonLink>
+            )}
             <ButtonLink href={startFreeHref()}>Start for free</ButtonLink>
           </div>
         </Container>
