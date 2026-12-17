@@ -11,6 +11,7 @@ growing businesses. It is its own Next.js project, separate from the Garage app 
 | `/templates` | All templates, filterable by Education, Coaching & wellness, Business, Community |
 | `/templates/[slug]` | One page per template (`school`, `tutor`, `coaching-institute`, `music-dance-academy`, `fitness-coach`, `yoga-wellness`, `consultant`, `d2c-brand`, `creator-community`) |
 | `/pricing` | Plans, add-ons and the plan calculator |
+| `/investors` | For investors: live traction (offices, members, founders, sign-ups, cities, countries from the Garage API's public stats, hourly), the problem, the product, the business model and the company |
 | `/dashboard` | Signed-in dashboard: your offices, plans and setup steps, and new-office setup |
 | `/sitemap.xml`, `/robots.txt` | Generated for search engines |
 

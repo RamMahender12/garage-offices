@@ -1,0 +1,138 @@
+import type { Metadata } from "next";
+import { Section, SectionHeading, Card, Eyebrow, Container, ButtonLink } from "@/components/ui";
+import { PILLARS, REPLACES } from "@/components/content";
+import { OFFICE_ADD_ONS, OFFICE_PLANS, formatInr } from "@/lib/pricing";
+import { OFFICE_TEMPLATES } from "@/lib/templates";
+import { getTraction } from "@/lib/traction";
+
+export const metadata: Metadata = {
+  title: "Investors",
+  description:
+    "Garage Offices is paid SaaS for India's schools, tutors, coaches and small businesses: subscriptions plus a fee on what each office sells.",
+  alternates: { canonical: "/investors" },
+};
+
+export const revalidate = 3600;
+
+const number = new Intl.NumberFormat("en-IN");
+
+export default async function InvestorsPage() {
+  const traction = await getTraction();
+  const paidPlans = OFFICE_PLANS.filter((p) => p.monthly > 0);
+
+  return (
+    <>
+      <section className="pb-12 pt-[132px] sm:pb-16 sm:pt-[160px]">
+        <Container className="flex max-w-[1320px] flex-col gap-6">
+          <Eyebrow>Investors</Eyebrow>
+          <h1 className="max-w-[860px] text-[38px] font-bold leading-[1.08] tracking-[-1.5px] sm:text-[56px]">
+            The online office for India&apos;s schools, tutors and small businesses
+          </h1>
+          <p className="max-w-[720px] text-[17px] leading-[28px] text-[#6b665c] sm:text-[19px] sm:leading-[31px]">
+            Garage Offices is paid SaaS: each office pays a monthly plan and a fee on what it sells. Community, live
+            classes, courses, bookings, a store and payments, in one place.
+          </p>
+        </Container>
+      </section>
+
+      {traction && (
+        <section className="pb-8">
+          <Container>
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+              {[
+                { label: "Offices", value: traction.offices },
+                { label: "Members", value: traction.members },
+                { label: "Founders", value: traction.founders },
+                { label: "Joined in the last 30 days", value: traction.joinedThisMonth },
+                { label: "Cities with an office", value: traction.cities },
+                { label: "Countries with an office", value: traction.countries },
+              ].map((s) => (
+                <Card key={s.label} className="p-5 sm:p-5">
+                  <p className="text-[28px] font-bold tracking-[-1px]">{number.format(s.value)}</p>
+                  <p className="mt-1 text-[13px] text-[#6b665c]">{s.label}</p>
+                </Card>
+              ))}
+            </div>
+            <p className="mt-3 text-[12px] text-[#a39d8f]">
+              Live across all of Garage, updated hourly. Members are people with a Garage account; founders are those
+              who run an office.
+            </p>
+          </Container>
+        </section>
+      )}
+
+      <Section>
+        <SectionHeading
+          eyebrow="The problem"
+          title="Running a class or a small business online takes six tools"
+          body="Tutors, schools, coaches and D2C brands stitch together chat groups, course sites, booking links and payment links. Members are scattered, payments are chased by hand, and nothing shows what's working."
+        />
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {REPLACES.map((r) => (
+            <Card key={r} className="p-5 text-[15px] text-[#4a463e] sm:p-5">
+              {r}
+            </Card>
+          ))}
+        </div>
+      </Section>
+
+      <Section className="bg-white">
+        <SectionHeading
+          eyebrow="The product"
+          title="One office, ready in minutes"
+          body={`An office brings everyone together with one link and one login, and pays out by UPI or card. ${OFFICE_TEMPLATES.length} ready-made templates get schools, tutors, coaches and brands started on day one. It competes with Skool, Kajabi and Circle globally, and Graphy and Exly in India, with payments built in.`}
+        />
+        <div className="grid gap-4 md:grid-cols-3">
+          {PILLARS.map((p) => (
+            <Card key={p.id}>
+              <h3 className="text-[20px] font-bold">{p.title}</h3>
+              <p className="mt-2 text-[15px] leading-[24px] text-[#6b665c]">{p.body}</p>
+            </Card>
+          ))}
+        </div>
+      </Section>
+
+      <Section>
+        <SectionHeading
+          eyebrow="Business model"
+          title="Subscriptions plus a share of every sale"
+          body="Revenue grows with both the number of offices and what they sell. Lower fees on paid plans give growing offices a reason to upgrade."
+        />
+        <div className="grid gap-4 md:grid-cols-3">
+          {OFFICE_PLANS.map((p) => (
+            <Card key={p.id}>
+              <p className="text-[13px] font-semibold uppercase tracking-[0.08em] text-[#8a6500]">{p.name}</p>
+              <p className="mt-2 text-[26px] font-bold">{p.monthly ? `${formatInr(p.monthly)}/month` : "Free"}</p>
+              <p className="mt-1 text-[15px] text-[#6b665c]">
+                {Math.round(p.saleFee * 100)}% Garage fee on sales
+                {p.memberLimit ? ` · up to ${number.format(p.memberLimit)} members` : ""}
+              </p>
+            </Card>
+          ))}
+        </div>
+        <div className="mt-6 grid gap-3 sm:grid-cols-3">
+          {OFFICE_ADD_ONS.map((a) => (
+            <div key={a.name} className="rounded-2xl border border-[#ebe4d3] p-4">
+              <p className="text-[14px] font-semibold">{a.name}</p>
+              <p className="text-[13px] text-[#6b665c]">{a.price}</p>
+            </div>
+          ))}
+        </div>
+        <p className="mt-4 text-[13px] text-[#a39d8f]">
+          Paid plans from {formatInr(Math.min(...paidPlans.map((p) => p.monthly)))} a month. Prices exclude GST.
+        </p>
+      </Section>
+
+      <Section className="bg-white">
+        <SectionHeading
+          eyebrow="Company"
+          title="Starfish Accelerator Partners Pvt Ltd"
+          body="Garage Offices is part of Garage, which also runs Garage Shop, a creator-commerce marketplace, and GaragePay."
+        />
+        <ButtonLink href="mailto:info@garage.app?subject=Investor%20enquiry%20%E2%80%94%20Garage%20Offices" variant="primary">
+          Contact us: info@garage.app
+        </ButtonLink>
+      </Section>
+    </>
+  );
+}

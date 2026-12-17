@@ -26,6 +26,7 @@ export default function OfficesFooter() {
       title: "Garage",
       links: [
         { label: "Garage Shop", href: "https://garage.app" },
+        { label: "Investors", href: "/investors" },
         { label: "Privacy", href: PRIVACY_HREF },
         { label: "Contact us", href: "mailto:info@garage.app" },
       ],

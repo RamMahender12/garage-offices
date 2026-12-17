@@ -4,7 +4,7 @@ import { OFFICE_TEMPLATES } from "@/lib/templates";
 const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://offices.garage.app").replace(/\/+$/, "");
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const pages = ["", "/templates", "/pricing"].map((path) => ({
+  const pages = ["", "/templates", "/pricing", "/investors"].map((path) => ({
     url: `${SITE_URL}${path}`,
     changeFrequency: "weekly" as const,
     priority: path === "" ? 1 : 0.8,
