@@ -21,13 +21,14 @@ export const GARAGE_APP_URL = (process.env.NEXT_PUBLIC_GARAGE_APP_URL || "https:
 export const GARAGE_API_URL = (process.env.NEXT_PUBLIC_GARAGE_API_URL || "https://test.garage.app").replace(/\/+$/, "");
 
 /**
- * After the popup verifies the code: the app's /handoff saves the session, then opens `next` (one of the /login
- * links below), which sends a signed-in visitor on to its `redirect`. The token rides in the hash, never sent to a server.
+ * After the popup has sent the code: the app's own code page (/verify), as the app's login opens it — the email, plus
+ * the /login link's `redirect` and other params, which /verify follows once the code checks out.
  */
-export function handoffHref(token: string, next: string, org?: string): string {
-  const hash = new URLSearchParams({ token, next });
-  if (org) hash.set("org", org);
-  return `${GARAGE_APP_URL}/handoff#${hash.toString()}`;
+export function verifyHref(email: string, loginHref: string): string {
+  const params = new URLSearchParams(new URL(loginHref, GARAGE_APP_URL).search);
+  params.delete("flow"); // only /login reads it
+  params.set("email", email);
+  return `${GARAGE_APP_URL}/verify?${params.toString()}`;
 }
 
 /** Office creation inside the Garage app. */

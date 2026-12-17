@@ -16,18 +16,17 @@ growing businesses. It is its own Next.js project, separate from the Garage app 
 ## Login: the same Garage login
 
 This site has no accounts of its own. **Sign in** and **Start for free** open a login popup
-(`components/LoginDialog.tsx`): email, then the one-time code, through the same Garage API calls the app's login
-uses. The session is then handed to the app, so there is one login for everything Garage:
+(`components/LoginDialog.tsx`): the visitor enters their email and the popup sends the one-time code through the same
+Garage API call the app's login uses. Then the app's own code page opens, so there is one login for everything Garage:
 
 ```
-Garage Offices                                     Garage app (my.garage.app)
-"Start for free" ─► popup: email ─► code ─────►  /handoff (saves the session) ─► /login ─► /organization?plan=starter&template=…
-                                                                                          (create the office, free plan)
+Garage Offices                          Garage app (my.garage.app)
+"Start for free" ─► popup: email ─►  /verify  (one-time code)  ─►  /organization?plan=starter&template=…
+                    (code sent)                                     (create the office, free plan)
 ```
 
 - The buttons are still plain links to the app's `/login`; the popup catches the click, so they work without JavaScript.
-- The token travels in the URL hash, and the app's `/handoff` only accepts it from this site (by referrer). Set
-  `NEXT_PUBLIC_OFFICES_SITE_URL` in the app to this site's address.
+- The code is entered in the app, not the popup, so the session is the app's own: nothing changes on the app side.
 
 - Already signed in to the app? It skips the login and goes straight to office creation.
 - New to Garage? The account is created in the same login step, then office creation opens.

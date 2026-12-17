@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createOfficePath, GARAGE_APP_URL, handoffHref, SIGN_IN_HREF, startFreeHref } from "@/lib/links";
+import { createOfficePath, GARAGE_APP_URL, SIGN_IN_HREF, startFreeHref, verifyHref } from "@/lib/links";
 import { OFFICE_TEMPLATES, TEMPLATE_CATEGORIES, getTemplate, templatesIn } from "@/lib/templates";
 
 describe("startFreeHref", () => {
@@ -30,15 +30,13 @@ describe("startFreeHref", () => {
     expect(SIGN_IN_HREF).toBe(`${GARAGE_APP_URL}/login?flow=login`);
   });
 
-  it("hands the popup's session to the app in the hash, keeping where the link was going", () => {
-    const next = new URL(startFreeHref({ template: "school" }));
-    const url = new URL(handoffHref("tok.en", `${next.pathname}${next.search}`, "org1"));
-    expect(`${url.origin}${url.pathname}`).toBe(`${GARAGE_APP_URL}/handoff`);
-    expect(url.search).toBe("");
-    const hash = new URLSearchParams(url.hash.slice(1));
-    expect(hash.get("token")).toBe("tok.en");
-    expect(hash.get("org")).toBe("org1");
-    expect(hash.get("next")).toBe(`${next.pathname}${next.search}`);
+  it("opens the app's code page with the email and where the link was going", () => {
+    const url = new URL(verifyHref("a@b.co", startFreeHref({ template: "school" })));
+    expect(`${url.origin}${url.pathname}`).toBe(`${GARAGE_APP_URL}/verify`);
+    expect(url.searchParams.get("email")).toBe("a@b.co");
+    expect(url.searchParams.get("redirect")).toBe(createOfficePath({ template: "school" }));
+    expect(url.searchParams.has("flow")).toBe(false);
+    expect(new URL(verifyHref("a@b.co", SIGN_IN_HREF)).search).toBe("?email=a%40b.co");
   });
 });
 
