@@ -2,31 +2,24 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ArrowLeft, Loader2, Mail, X } from "lucide-react";
-import { GARAGE_API_URL, GARAGE_APP_URL } from "@/lib/links";
+import { useRouter } from "next/navigation";
+import { garageApi } from "@/lib/garage-api";
+import { DASHBOARD_PATH } from "@/lib/links";
 import { getSession, saveSession } from "@/lib/session";
 
 /**
  * The Garage login as a popup, done here like the OTC and seller sites do it: email → 6-digit code, through the same
  * /auth/request-otp and /auth/verify-otp the Garage app uses. The session is kept on this site (lib/session.ts).
  *
- * Every "Sign in" / "Start for free" stays a plain link to the app's /login (so it still works without JavaScript);
- * this catches clicks on those links and opens the popup instead, while nobody is signed in here.
+ * "Sign in" and "Start for free" are links to the dashboard. While nobody is signed in, this catches clicks on any
+ * dashboard link, asks for the email and code, then opens the link.
  */
-const APP_ORIGIN = new URL(GARAGE_APP_URL).origin;
-
-async function post<T>(path: string, body: unknown): Promise<T> {
-  const res = await fetch(`${GARAGE_API_URL}${path}`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(body),
-  });
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(data?.error || data?.message || `Something went wrong (${res.status})`);
-  return data as T;
-}
+const post = <T,>(path: string, body: unknown) => garageApi<T>(path, { body });
 
 export default function LoginDialog() {
   const ref = useRef<HTMLDialogElement>(null);
+  const router = useRouter();
+  const [next, setNext] = useState(DASHBOARD_PATH);
   const [step, setStep] = useState<"email" | "code">("email");
   const [email, setEmail] = useState("");
   const [code, setCode] = useState("");
@@ -42,8 +35,9 @@ export default function LoginDialog() {
       const a = (e.target as Element).closest?.("a[href]") as HTMLAnchorElement | null;
       if (!a) return;
       const url = new URL(a.href);
-      if (url.origin !== APP_ORIGIN || url.pathname !== "/login") return;
+      if (url.origin !== window.location.origin || url.pathname !== DASHBOARD_PATH) return;
       e.preventDefault();
+      setNext(`${url.pathname}${url.search}`);
       setStep("email");
       setCode("");
       setError("");
@@ -89,6 +83,7 @@ export default function LoginDialog() {
       if (!data.token) throw new Error("Could not sign you in. Please contact support.");
       saveSession({ token: data.token, email });
       ref.current?.close();
+      router.push(next);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Invalid code. Please try again.");
       setCode("");

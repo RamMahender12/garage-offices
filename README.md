@@ -11,16 +11,24 @@ growing businesses. It is its own Next.js project, separate from the Garage app 
 | `/templates` | All templates, filterable by Education, Coaching & wellness, Business, Community |
 | `/templates/[slug]` | One page per template (`school`, `tutor`, `coaching-institute`, `music-dance-academy`, `fitness-coach`, `yoga-wellness`, `consultant`, `d2c-brand`, `creator-community`) |
 | `/pricing` | Plans, add-ons and the plan calculator |
+| `/dashboard` | Signed-in dashboard: your offices, plans and setup steps, and new-office setup |
 | `/sitemap.xml`, `/robots.txt` | Generated for search engines |
 
 ## Login: the same Garage login
 
-**Sign in** and **Start for free** open a login popup (`components/LoginDialog.tsx`), the same Garage login the OTC
-and seller sites run: email, then the 6-digit code, through the Garage API's `/auth/request-otp` and
-`/auth/verify-otp`. The session is kept on this site (`lib/session.ts`); the nav then shows the email and **Sign out**.
+**Sign in** and **Start for free** open this site's dashboard (`/dashboard`). Signed out, a login popup
+(`components/LoginDialog.tsx`) asks for the email and the 6-digit code first: the same Garage login as the OTC and
+seller sites, through the Garage API's `/auth/request-otp` and `/auth/verify-otp`. The session is kept on this site
+(`lib/session.ts`).
 
-- The buttons are still plain links to the app's `/login`; the popup catches the click, so they work without JavaScript.
-- Once signed in here, those links go to the app as plain links again.
+The dashboard (`components/Dashboard.tsx`) shows:
+
+- **Your offices** (from `/auth/me`): each office's plan, its price, the Garage fee on sales and the member limit
+  (from `lib/pricing.ts`), the setup steps of the template it started from, and what upgrading would change.
+- **Create an office** (`?new=1`, or when you have none yet): pick a template, name it, and it's created on the free
+  Starter plan with the same calls the Garage app makes (`lib/garage-api.ts`). "Start for free" on a template page
+  preselects that template.
+- Offices you're only a member of, listed separately.
 
 - Already signed in to the app? It skips the login and goes straight to office creation.
 - New to Garage? The account is created in the same login step, then office creation opens.

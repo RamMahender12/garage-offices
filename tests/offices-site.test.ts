@@ -1,35 +1,22 @@
 import { describe, expect, it } from "vitest";
-import { createOfficePath, GARAGE_APP_URL, SIGN_IN_HREF, startFreeHref } from "@/lib/links";
+import { SIGN_IN_HREF, startFreeHref } from "@/lib/links";
 import { OFFICE_TEMPLATES, TEMPLATE_CATEGORIES, getTemplate, templatesIn } from "@/lib/templates";
 
 describe("startFreeHref", () => {
-  it("goes through the Garage app's login, then office creation on the free plan", () => {
-    const url = new URL(startFreeHref());
-    expect(url.origin).toBe(new URL(GARAGE_APP_URL).origin);
-    expect(url.pathname).toBe("/login");
-    expect(url.searchParams.get("flow")).toBe("login");
-    expect(url.searchParams.get("redirect")).toBe("/organization?plan=starter");
+  it("opens new-office setup on this site's dashboard, not the Garage app", () => {
+    expect(startFreeHref()).toBe("/dashboard?new=1");
   });
 
-  it("carries the chosen template into office creation", () => {
-    const url = new URL(startFreeHref({ template: "school" }));
-    const redirect = new URL(url.searchParams.get("redirect")!, "https://my.garage.app");
-    expect(redirect.pathname).toBe("/organization");
-    expect(redirect.searchParams.get("plan")).toBe("starter");
-    expect(redirect.searchParams.get("template")).toBe("school");
+  it("carries the chosen template into new-office setup", () => {
+    const url = new URL(startFreeHref({ template: "school" }), "https://offices.garage.app");
+    expect(url.pathname).toBe("/dashboard");
+    expect(url.searchParams.get("new")).toBe("1");
+    expect(url.searchParams.get("template")).toBe("school");
   });
 
-  it("sends a path, not a full URL, as the redirect (the app only follows its own paths)", () => {
-    const redirect = new URL(startFreeHref({ template: "tutor" })).searchParams.get("redirect")!;
-    expect(redirect.startsWith("/")).toBe(true);
-    expect(redirect.startsWith("//")).toBe(false);
-    expect(createOfficePath({ template: "tutor" })).toBe(redirect);
+  it("signs in to the dashboard", () => {
+    expect(SIGN_IN_HREF).toBe("/dashboard");
   });
-
-  it("signs in with the same login", () => {
-    expect(SIGN_IN_HREF).toBe(`${GARAGE_APP_URL}/login?flow=login`);
-  });
-
 });
 
 describe("office templates", () => {

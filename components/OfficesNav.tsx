@@ -68,6 +68,9 @@ export default function OfficesNav() {
           {session ? (
             <>
               <span className="max-w-[200px] truncate px-2 text-[13px] text-[#6b665c]">{session.email}</span>
+              <ButtonLink href={SIGN_IN_HREF} variant="outline" size="sm">
+                Dashboard
+              </ButtonLink>
               <button
                 type="button"
                 onClick={clearSession}
@@ -110,6 +113,11 @@ export default function OfficesNav() {
             </Link>
           ))}
           <div className="mt-3 grid grid-cols-2 gap-3">
+            {session ? (
+              <ButtonLink href={SIGN_IN_HREF} variant="outline">
+                Dashboard
+              </ButtonLink>
+            ) : null}
             {session ? (
               <button
                 type="button"
