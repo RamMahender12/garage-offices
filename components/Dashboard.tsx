@@ -129,7 +129,7 @@ export default function Dashboard() {
       </div>
 
       <div className="flex flex-col gap-6">
-        {pending && founder && !officeTemplates(office.id).includes(pending.slug) && (
+        {pending && !officeTemplates(office.id).includes(pending.slug) && (
           <Card className="flex flex-wrap items-center justify-between gap-3 border-[#f2c230] bg-[#fffaf0]">
             <p className="text-[15px]">
               Add the <span className="font-semibold">{pending.name}</span> template to {office.name}?
@@ -151,15 +151,13 @@ export default function Dashboard() {
             </div>
           </Card>
         )}
-        {founder && (
-          <OfficeTemplates
-            orgId={office.id}
-            officeName={office.name}
-            onTemplateSelected={(slug) => {
-              if (pending?.slug === slug) done();
-            }}
-          />
-        )}
+        <OfficeTemplates
+          orgId={office.id}
+          officeName={office.name}
+          onTemplateSelected={(slug) => {
+            if (pending?.slug === slug) done();
+          }}
+        />
         <OfficeCard office={office} token={session.token} founder={founder} />
       </div>
     </Shell>
@@ -208,7 +206,7 @@ function OfficeCard({ office, token, founder }: { office: MyOffice; token: strin
         <Payouts token={token} orgId={office.id} saleFee={plan ? plan.saleFee : null} />
       ) : (
         <p className="rounded-2xl border border-dashed border-[#d9d1bd] p-4 text-[14px] text-[#6b665c]">
-          Payouts and templates are managed by this office&apos;s founders. Create your own office to sell and set it up.
+          Payouts are managed by this office&apos;s founders. Create your own office to sell.
         </p>
       )}
 
