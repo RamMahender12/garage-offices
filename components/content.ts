@@ -5,6 +5,7 @@ export const NAV_LINKS = [
   { label: "Templates", href: "/templates" },
   { label: "Pricing", href: "/pricing" },
   { label: "FAQ", href: "/#faq" },
+  { label: "Investors", href: "/investors" },
 ];
 
 export const HERO = {
