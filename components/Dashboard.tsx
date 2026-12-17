@@ -1,24 +1,26 @@
 "use client";
 
-import { useCallback, useEffect, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Check, Loader2, Plus, X } from "lucide-react";
-import { createStarterOffice, getMe, type Me, type MyOffice } from "@/lib/garage-api";
+import { ArrowLeftRight, Check, Loader2, Plus, X } from "lucide-react";
+import { getMe, type Me, type MyOffice } from "@/lib/garage-api";
 import { DASHBOARD_PATH } from "@/lib/links";
 import { addOfficeTemplate, officeTemplates, setOfficeTemplates } from "@/lib/office-templates";
 import { OFFICE_PLANS, formatInr } from "@/lib/pricing";
 import { OFFICE_TEMPLATES, getTemplate } from "@/lib/templates";
-import { clearSession, useSession } from "@/lib/session";
+import { clearSession, leaveOffice, saveSession, useSession } from "@/lib/session";
+import OfficePicker from "./OfficePicker";
 import Payouts from "./Payouts";
 import { TemplateIcon } from "./TemplateIcon";
 import { ButtonLink, Card, Container } from "./ui";
 
 /**
- * The Garage Offices dashboard: the signed-in visitor's offices with their plan and what it costs them, their payouts
- * (components/Payouts.tsx) and the templates added to each office, with their setup steps. One office holds many
- * templates (lib/office-templates.ts). With no office yet, it asks for a name and creates one on the free Starter plan.
- * `?template=` (from "Start for free" on a template's page) offers to add that template.
+ * The Garage Offices dashboard. After signing in, the visitor picks one of their offices or creates one
+ * (components/OfficePicker.tsx, like the Garage seller site). Then: the office's plan and what it costs, and — for an
+ * office they founded — its payouts (components/Payouts.tsx) and the templates added to it, with their setup steps.
+ * One office holds many templates (lib/office-templates.ts). `?template=` (from "Start for free" on a template's page)
+ * offers to add that template to the office.
  */
 
 export default function Dashboard() {
@@ -28,20 +30,21 @@ export default function Dashboard() {
   const [me, setMe] = useState<Me | null>(null);
   const [error, setError] = useState("");
   const [checked, setChecked] = useState(false);
+  const token = session?.token;
 
   // useSession is null on the first render even when signed in; wait one tick before showing "signed out".
   useEffect(() => setChecked(true), []);
 
   const load = useCallback(async () => {
-    if (!session) return;
+    if (!token) return;
     setError("");
     try {
-      setMe(await getMe(session.token));
+      setMe(await getMe(token));
     } catch (err) {
       if ((err as { status?: number }).status === 401) clearSession();
       else setError(err instanceof Error ? err.message : "Could not load your offices.");
     }
-  }, [session]);
+  }, [token]);
 
   useEffect(() => {
     load();
@@ -83,82 +86,73 @@ export default function Dashboard() {
     );
   }
 
-  const owned = me.organizations.filter((o) => o.role === "founder");
-  const joined = me.organizations.filter((o) => o.role !== "founder");
-  const creating = owned.length === 0;
   const pending = getTemplate(params.get("template") || "");
+  const office = me.organizations.find((o) => o.id === session.orgId && o.status !== "pending");
+
+  if (!office) {
+    return (
+      <Shell>
+        <OfficePicker
+          me={me}
+          token={session.token}
+          templateName={pending?.name}
+          onEntered={async (orgId, officeToken, created) => {
+            if (created) {
+              if (pending) addOfficeTemplate(orgId, pending.slug);
+              await load();
+              router.replace(DASHBOARD_PATH);
+            }
+            saveSession({ token: officeToken, email: session.email, orgId });
+          }}
+        />
+      </Shell>
+    );
+  }
+
+  const founder = office.role === "founder";
   const done = () => router.replace(DASHBOARD_PATH);
 
   return (
     <Shell>
       <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-[14px] text-[#6b665c]">{me.email}</p>
-          <h1 className="text-[32px] font-bold tracking-[-1px] sm:text-[40px]">
-            {me.name ? `Welcome, ${me.name.split(" ")[0]}` : "Your offices"}
-          </h1>
+          <p className="text-[14px] text-[#6b665c]">{me.name ? `Welcome, ${me.name.split(" ")[0]}` : me.email}</p>
+          <h1 className="text-[32px] font-bold tracking-[-1px] sm:text-[40px]">{office.name}</h1>
         </div>
+        <button
+          type="button"
+          onClick={leaveOffice}
+          className="inline-flex h-10 items-center gap-2 rounded-full border border-[#d9d1bd] bg-white px-5 text-[13px] font-semibold hover:border-[#17150f]"
+        >
+          <ArrowLeftRight className="h-4 w-4" /> Switch office
+        </button>
       </div>
 
-      {creating ? (
-        <NewOffice
-          token={session.token}
-          templateName={pending?.name}
-          onCreated={async (orgId) => {
-            if (pending) addOfficeTemplate(orgId, pending.slug);
-            await load();
-            done();
-          }}
-        />
-      ) : (
-        <div className="flex flex-col gap-6">
-          {pending && (
-            <Card className="flex flex-col gap-3 border-[#f2c230] bg-[#fffaf0]">
-              <p className="text-[15px]">
-                Add the <span className="font-semibold">{pending.name}</span> template to your office?
-              </p>
-              <div className="flex flex-wrap gap-2">
-                {owned.map((o) => (
-                  <button
-                    key={o.id}
-                    type="button"
-                    onClick={() => {
-                      addOfficeTemplate(o.id, pending.slug);
-                      done();
-                    }}
-                    className="inline-flex h-10 items-center gap-2 rounded-full bg-[#17150f] px-5 text-[13px] font-semibold text-white hover:bg-[#2b281f]"
-                  >
-                    <Plus className="h-4 w-4" /> Add to {o.name}
-                  </button>
-                ))}
-                <button type="button" onClick={done} className="h-10 px-3 text-[13px] font-semibold text-[#6b665c]">
-                  Not now
-                </button>
-              </div>
-            </Card>
-          )}
-          {owned.map((o) => (
-            <OfficeCard key={o.id} office={o} token={session.token} />
-          ))}
-        </div>
-      )}
-
-      {joined.length > 0 && !creating && (
-        <section className="mt-12">
-          <h2 className="mb-4 text-[18px] font-bold">Offices you&apos;re a member of</h2>
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {joined.map((o) => (
-              <Card key={o.id} className="flex items-center gap-3 p-4 sm:p-4">
-                <OfficeAvatar office={o} />
-                <div className="min-w-0">
-                  <p className="truncate font-semibold">{o.name}</p>
-                  <p className="text-[13px] capitalize text-[#6b665c]">{o.role}</p>
-                </div>
-              </Card>
-            ))}
-          </div>
-        </section>
-      )}
+      <div className="flex flex-col gap-6">
+        {pending && founder && !officeTemplates(office.id).includes(pending.slug) && (
+          <Card className="flex flex-wrap items-center justify-between gap-3 border-[#f2c230] bg-[#fffaf0]">
+            <p className="text-[15px]">
+              Add the <span className="font-semibold">{pending.name}</span> template to {office.name}?
+            </p>
+            <div className="flex gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  addOfficeTemplate(office.id, pending.slug);
+                  done();
+                }}
+                className="inline-flex h-10 items-center gap-2 rounded-full bg-[#17150f] px-5 text-[13px] font-semibold text-white hover:bg-[#2b281f]"
+              >
+                <Plus className="h-4 w-4" /> Add template
+              </button>
+              <button type="button" onClick={done} className="h-10 px-3 text-[13px] font-semibold text-[#6b665c]">
+                Not now
+              </button>
+            </div>
+          </Card>
+        )}
+        <OfficeCard office={office} token={session.token} founder={founder} />
+      </div>
     </Shell>
   );
 }
@@ -178,7 +172,7 @@ function OfficeAvatar({ office }: { office: MyOffice }) {
   );
 }
 
-function OfficeCard({ office, token }: { office: MyOffice; token: string }) {
+function OfficeCard({ office, token, founder }: { office: MyOffice; token: string; founder: boolean }) {
   const plan = OFFICE_PLANS.find((p) => p.id === office.planSlug);
   const upgrades = OFFICE_PLANS.filter((p) => plan && p.monthly > plan.monthly);
 
@@ -188,7 +182,7 @@ function OfficeCard({ office, token }: { office: MyOffice; token: string }) {
         <OfficeAvatar office={office} />
         <div className="min-w-0 flex-1">
           <h2 className="truncate text-[20px] font-bold">{office.name}</h2>
-          <p className="text-[13px] text-[#6b665c]">Your office</p>
+          <p className="text-[13px] text-[#6b665c]">{founder ? "You founded this office" : office.guest ? "You're a guest here" : "You're a member here"}</p>
         </div>
         <span className="rounded-full bg-[#f2c230]/20 px-3 py-1 text-[12px] font-semibold uppercase tracking-[0.08em] text-[#8a6500]">
           {plan?.name || office.planName || "No plan yet"}
@@ -201,11 +195,18 @@ function OfficeCard({ office, token }: { office: MyOffice; token: string }) {
         <Stat label="Members" value={plan ? (plan.memberLimit ? `Up to ${plan.memberLimit}` : "Unlimited") : "—"} />
       </div>
 
-      <Payouts token={token} orgId={office.id} saleFee={plan ? plan.saleFee : null} />
+      {founder ? (
+        <>
+          <Payouts token={token} orgId={office.id} saleFee={plan ? plan.saleFee : null} />
+          <OfficeTemplates orgId={office.id} />
+        </>
+      ) : (
+        <p className="rounded-2xl border border-dashed border-[#d9d1bd] p-4 text-[14px] text-[#6b665c]">
+          Payouts and templates are managed by this office&apos;s founders. Create your own office to sell and set it up.
+        </p>
+      )}
 
-      <OfficeTemplates orgId={office.id} />
-
-      {upgrades.length > 0 && (
+      {founder && upgrades.length > 0 && (
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[#17150f] p-4 text-white">
           <p className="text-[14px]">
             <span className="font-semibold">{upgrades[0].name}</span> lowers the Garage fee to{" "}
@@ -226,71 +227,6 @@ function Stat({ label, value }: { label: string; value: string }) {
       <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-[#6b665c]">{label}</p>
       <p className="mt-1 text-[18px] font-bold">{value}</p>
     </div>
-  );
-}
-
-function NewOffice({
-  token,
-  templateName,
-  onCreated,
-}: {
-  token: string;
-  templateName?: string;
-  onCreated: (orgId: string) => Promise<void>;
-}) {
-  const [name, setName] = useState("");
-  const [saving, setSaving] = useState(false);
-  const [error, setError] = useState("");
-
-  async function create(e: FormEvent) {
-    e.preventDefault();
-    if (name.trim().length < 2 || saving) return;
-    setSaving(true);
-    setError("");
-    try {
-      const { orgId } = await createStarterOffice(token, { name: name.trim() });
-      await onCreated(orgId);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Could not create your office. Please try again.");
-      setSaving(false);
-    }
-  }
-
-  return (
-    <Card className="flex max-w-[640px] flex-col gap-6">
-      <div>
-        <h2 className="text-[24px] font-bold tracking-[-0.5px]">Create your office</h2>
-        <p className="mt-1 text-[15px] text-[#6b665c]">
-          Free on the Starter plan. Then add templates for everything you run
-          {templateName ? `, starting with ${templateName}` : ""}.
-        </p>
-      </div>
-      <form onSubmit={create} className="flex flex-col gap-4">
-        <label className="flex flex-col gap-1.5">
-          <span className="text-[13px] font-semibold uppercase tracking-[0.08em] text-[#6b665c]">Office name</span>
-          <input
-            required
-            minLength={2}
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            placeholder="e.g. Sunrise Tutorials"
-            className="h-12 w-full rounded-xl border border-[#d9d1bd] bg-white px-4 text-[15px] outline-none placeholder:text-[#a39d8f] focus:border-[#17150f]"
-          />
-        </label>
-        {error && (
-          <p role="alert" className="text-[13px] text-[#b42318]">
-            {error}
-          </p>
-        )}
-        <button
-          type="submit"
-          disabled={name.trim().length < 2 || saving}
-          className="inline-flex h-12 w-fit items-center justify-center gap-2 rounded-full bg-[#17150f] px-7 text-[14px] font-semibold text-white hover:bg-[#2b281f] disabled:opacity-50"
-        >
-          {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : "Create office"}
-        </button>
-      </form>
-    </Card>
   );
 }
 

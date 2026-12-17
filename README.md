@@ -22,7 +22,9 @@ growing businesses. It is its own Next.js project, separate from the Garage app 
 seller sites, through the Garage API's `/auth/request-otp` and `/auth/verify-otp`. The session is kept on this site
 (`lib/session.ts`).
 
-The dashboard (`components/Dashboard.tsx`) shows:
+After signing in, the dashboard asks which office to open, like the Garage seller site's office picker
+(`components/OfficePicker.tsx`): every office you're in, with your role, or **Create new office**. Choosing one calls
+`/auth/select-org`; **Switch office** goes back to the list. For the office you open, the dashboard (`components/Dashboard.tsx`) shows:
 
 - **Your offices** (from `/auth/me`): each office's plan, its price, the Garage fee on sales and the member limit
   (from `lib/pricing.ts`), and what upgrading would change.
@@ -33,9 +35,9 @@ The dashboard (`components/Dashboard.tsx`) shows:
 - **Templates**: one office holds many templates (a school can also run tutor batches and a community). Each office
   card lists its templates with their setup steps; add more or remove one. The API can't store them yet, so they're
   kept in the browser (`lib/office-templates.ts`).
-- **Create an office** (when you have none yet): name it, and it's created on the free Starter plan with the same
-  calls the Garage app makes (`lib/garage-api.ts`). "Start for free" on a template page offers to add that template.
-- Offices you're only a member of, listed separately.
+- **Create new office**: name, and optionally category and description; it's created on the free Starter plan with the
+  same calls the Garage app makes (`lib/garage-api.ts`). "Start for free" on a template page offers to add that template.
+- Payouts and templates show for offices you founded; members and guests see the plan only.
 
 - Already signed in to the app? It skips the login and goes straight to office creation.
 - New to Garage? The account is created in the same login step, then office creation opens.

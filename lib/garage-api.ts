@@ -30,6 +30,11 @@ export interface MyOffice {
   planSlug: string | null;
   planName: string | null;
   joinedAt?: string;
+  /** Garage HQ, the office everyone is in. */
+  parent?: boolean;
+  guest?: boolean;
+  /** "pending" while the office hasn't approved the visitor's request to join yet. */
+  status?: "active" | "pending";
 }
 
 export interface Me {
@@ -40,6 +45,14 @@ export interface Me {
 }
 
 export const getMe = (token: string) => garageApi<{ user: Me }>("/auth/me", { token }).then((r) => r.user);
+
+/** A token for one of the visitor's offices — the same call the Garage app and seller site make on choosing one. */
+export const selectOffice = (token: string, userId: string, orgId: string) =>
+  garageApi<{ token: string }>("/auth/select-org", { token, body: { userId, orgId } }).then((r) => r.token);
+
+/** Office categories for the create form. */
+export const getCategories = () =>
+  garageApi<{ categories: string[] }>("/org/categories").then((r) => r.categories || []);
 
 /**
  * Create an office on the free Starter plan — the same three calls as the Garage app's office creation:
