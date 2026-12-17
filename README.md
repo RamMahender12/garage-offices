@@ -1,0 +1,96 @@
+# Garage Offices
+
+The public website for **Garage Offices**: the online office for schools, tutors, coaching institutes, coaches and
+growing businesses. It is its own Next.js project, separate from the Garage app (Garage HQ).
+
+## Pages
+
+| Path | What it is |
+|---|---|
+| `/` | Landing page: what Garage Offices is, how it works, templates, pricing, FAQ, "Start for free" |
+| `/templates` | All templates, filterable by Education, Coaching & wellness, Business, Community |
+| `/templates/[slug]` | One page per template (`school`, `tutor`, `coaching-institute`, `music-dance-academy`, `fitness-coach`, `yoga-wellness`, `consultant`, `d2c-brand`, `creator-community`) |
+| `/pricing` | Plans, add-ons and the plan calculator |
+| `/sitemap.xml`, `/robots.txt` | Generated for search engines |
+
+## Login: the same Garage login
+
+This site has no accounts of its own. **Sign in** and **Start for free** open a login popup
+(`components/LoginDialog.tsx`): email, then the one-time code, through the same Garage API calls the app's login
+uses. The session is then handed to the app, so there is one login for everything Garage:
+
+```
+Garage Offices                                     Garage app (my.garage.app)
+"Start for free" ─► popup: email ─► code ─────►  /handoff (saves the session) ─► /login ─► /organization?plan=starter&template=…
+                                                                                          (create the office, free plan)
+```
+
+- The buttons are still plain links to the app's `/login`; the popup catches the click, so they work without JavaScript.
+- The token travels in the URL hash, and the app's `/handoff` only accepts it from this site (by referrer). Set
+  `NEXT_PUBLIC_OFFICES_SITE_URL` in the app to this site's address.
+
+- Already signed in to the app? It skips the login and goes straight to office creation.
+- New to Garage? The account is created in the same login step, then office creation opens.
+- The links are built in `lib/links.ts`. The `redirect` they carry is a path inside the app, which is what the
+  app's `safeRedirect` (in its `lib/deeplink.ts`) allows.
+
+The app's office creation already turns on the free Starter plan for `?plan=starter`. It does not read `?template=`
+yet: applying a template's channels, classes and sample offers there is the next step on the app side.
+
+## Getting started
+
+Requires Node.js 20 or newer.
+
+```bash
+npm install
+cp .env.example .env.local   # then edit if needed
+npm run dev                  # http://localhost:3000
+```
+
+| Variable | Default | What it does |
+|---|---|---|
+| `NEXT_PUBLIC_SITE_URL` | `https://offices.garage.app` | This site's public address, for canonical links, sitemap and social previews |
+| `NEXT_PUBLIC_GARAGE_APP_URL` | `https://my.garage.app` | The Garage app that owns login and offices. Point it at staging, or at the app running locally on another port, while testing |
+| `NEXT_PUBLIC_GARAGE_API_URL` | `https://test.garage.app` | The Garage API the login popup sends the code through. Use the same API as the app in `NEXT_PUBLIC_GARAGE_APP_URL` |
+
+Other commands:
+
+```bash
+npm run build      # production build
+npm start          # serve the build
+npm run lint
+npm run typecheck
+npm test           # unit tests for prices, templates and login links
+```
+
+## Where things live
+
+```
+app/                     routes (App Router)
+  layout.tsx             site shell: nav, footer, fonts, default SEO
+  page.tsx               landing page
+  templates/             gallery and one page per template
+  pricing/               pricing page
+components/              page sections (Hero, WhatIs, Pricing, TemplatePreview, ...) and ui.tsx (buttons, sections)
+components/content.ts    landing-page and FAQ text
+lib/templates.ts         the templates: add one here and its page, card and sitemap entry appear automatically
+lib/pricing.ts           plans, prices, fees and the calculator's maths
+lib/links.ts             every link into the Garage app (login, office creation, demo booking, privacy)
+tests/                   Vitest unit tests
+```
+
+### Adding a template
+
+Add an entry to `OFFICE_TEMPLATES` in `lib/templates.ts` with a unique `slug`, a category, an icon, a
+6-digit hex `accent`, and its `includes`, `sampleOffers`, `channels` and `preview`. `npm test` checks that every
+template has what its page needs.
+
+### Changing prices
+
+Edit `OFFICE_PLANS` in `lib/pricing.ts`. The pricing cards, calculator and FAQ figures all read from it
+(update the FAQ text in `components/content.ts` if you change the fee percentages).
+
+## Deploying
+
+Any Next.js host works (Vercel, or `npm run build && npm start` behind your proxy). Point a domain such as
+`offices.garage.app` at it and set the two environment variables above.
