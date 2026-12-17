@@ -3,16 +3,16 @@
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { ArrowLeftRight, Check, Loader2, Plus, X } from "lucide-react";
+import { ArrowLeftRight, Loader2, Plus } from "lucide-react";
 import { getMe, type Me, type MyOffice } from "@/lib/garage-api";
 import { DASHBOARD_PATH } from "@/lib/links";
-import { addOfficeTemplate, officeTemplates, setOfficeTemplates } from "@/lib/office-templates";
+import { addOfficeTemplate, officeTemplates } from "@/lib/office-templates";
 import { OFFICE_PLANS, formatInr } from "@/lib/pricing";
-import { OFFICE_TEMPLATES, getTemplate } from "@/lib/templates";
+import { getTemplate } from "@/lib/templates";
 import { clearSession, leaveOffice, saveSession, useSession } from "@/lib/session";
 import OfficePicker from "./OfficePicker";
+import OfficeTemplates from "./OfficeTemplates";
 import Payouts from "./Payouts";
-import { TemplateIcon } from "./TemplateIcon";
 import { ButtonLink, Card, Container } from "./ui";
 
 /**
@@ -151,6 +151,15 @@ export default function Dashboard() {
             </div>
           </Card>
         )}
+        {founder && (
+          <OfficeTemplates
+            orgId={office.id}
+            officeName={office.name}
+            onTemplateSelected={(slug) => {
+              if (pending?.slug === slug) done();
+            }}
+          />
+        )}
         <OfficeCard office={office} token={session.token} founder={founder} />
       </div>
     </Shell>
@@ -196,10 +205,7 @@ function OfficeCard({ office, token, founder }: { office: MyOffice; token: strin
       </div>
 
       {founder ? (
-        <>
-          <Payouts token={token} orgId={office.id} saleFee={plan ? plan.saleFee : null} />
-          <OfficeTemplates orgId={office.id} />
-        </>
+        <Payouts token={token} orgId={office.id} saleFee={plan ? plan.saleFee : null} />
       ) : (
         <p className="rounded-2xl border border-dashed border-[#d9d1bd] p-4 text-[14px] text-[#6b665c]">
           Payouts and templates are managed by this office&apos;s founders. Create your own office to sell and set it up.
@@ -226,98 +232,6 @@ function Stat({ label, value }: { label: string; value: string }) {
     <div className="rounded-2xl bg-[#fbf8f1] p-4">
       <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-[#6b665c]">{label}</p>
       <p className="mt-1 text-[18px] font-bold">{value}</p>
-    </div>
-  );
-}
-
-/** The templates added to an office, each with its setup steps; add more, or remove one. */
-function OfficeTemplates({ orgId }: { orgId: string }) {
-  const [slugs, setSlugs] = useState<string[]>([]);
-  const [picking, setPicking] = useState(false);
-  useEffect(() => setSlugs(officeTemplates(orgId)), [orgId]);
-
-  const save = (next: string[]) => {
-    setOfficeTemplates(orgId, next);
-    setSlugs(next);
-  };
-  const added = slugs.map(getTemplate).filter((t) => t !== undefined);
-  const available = OFFICE_TEMPLATES.filter((t) => !slugs.includes(t.slug));
-
-  return (
-    <div className="flex flex-col gap-3">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <h3 className="text-[15px] font-semibold">
-          Templates{added.length > 0 && <span className="font-normal text-[#6b665c]"> · {added.length}</span>}
-        </h3>
-        {available.length > 0 && (
-          <button
-            type="button"
-            onClick={() => setPicking((v) => !v)}
-            aria-expanded={picking}
-            className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#d9d1bd] px-4 text-[13px] font-semibold hover:border-[#17150f]"
-          >
-            {picking ? "Done" : (<><Plus className="h-4 w-4" /> Add a template</>)}
-          </button>
-        )}
-      </div>
-
-      {picking && (
-        <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-          {available.map((t) => (
-            <button
-              key={t.slug}
-              type="button"
-              onClick={() => save([...slugs, t.slug])}
-              className="flex items-start gap-3 rounded-2xl border border-[#ebe4d3] p-3 text-left hover:border-[#17150f]"
-            >
-              <TemplateIcon name={t.icon} accent={t.accent} />
-              <span>
-                <span className="block text-[14px] font-semibold">{t.name}</span>
-                <span className="block text-[13px] text-[#6b665c]">{t.tagline}</span>
-              </span>
-            </button>
-          ))}
-        </div>
-      )}
-
-      {added.length === 0 && !picking ? (
-        <p className="rounded-2xl border border-dashed border-[#d9d1bd] p-4 text-[14px] text-[#6b665c]">
-          No templates yet. Add one for each thing you run here: a school, tutor batches, a community and more.
-        </p>
-      ) : (
-        added.map((t) => (
-          <div key={t.slug} className="rounded-2xl border border-[#ebe4d3] p-4">
-            <div className="mb-3 flex items-center gap-3">
-              <TemplateIcon name={t.icon} accent={t.accent} />
-              <div className="min-w-0 flex-1">
-                <p className="text-[15px] font-semibold">{t.name}</p>
-                <p className="text-[13px] text-[#6b665c]">{t.tagline}</p>
-              </div>
-              <button
-                type="button"
-                aria-label={`Remove the ${t.name} template`}
-                onClick={() => save(slugs.filter((s) => s !== t.slug))}
-                className="rounded-full p-2 text-[#6b665c] hover:bg-[#17150f]/5"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
-            <ul className="grid gap-2 sm:grid-cols-2">
-              {t.includes.map((step) => (
-                <li key={step.title} className="flex gap-3 rounded-xl bg-[#fbf8f1] p-3">
-                  <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full border border-[#d9d1bd]">
-                    <Check className="h-3 w-3 text-[#a39d8f]" />
-                  </span>
-                  <span>
-                    <span className="block text-[14px] font-semibold">{step.title}</span>
-                    <span className="block text-[13px] text-[#6b665c]">{step.body}</span>
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))
-      )}
     </div>
   );
 }

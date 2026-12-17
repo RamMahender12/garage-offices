@@ -27,6 +27,18 @@ export type TemplateIcon =
   | "brand"
   | "creator";
 
+export type TemplateFieldType = "text" | "textarea" | "number" | "select";
+
+export interface TemplateField {
+  key: string;
+  label: string;
+  type: TemplateFieldType;
+  required?: boolean;
+  placeholder?: string;
+  options?: string[];
+  helperText?: string;
+}
+
 export interface OfficeTemplate {
   slug: string;
   name: string;
@@ -38,6 +50,8 @@ export interface OfficeTemplate {
   description: string;
   /** Who it's for, one short line each. */
   idealFor: string[];
+  /** Basic fields collected on the dashboard when setting up this template for an office. */
+  fields: TemplateField[];
   /** What the office opens with: its channels, courses, events and so on. */
   includes: { title: string; body: string }[];
   /** Example offers with example prices, to show how the office earns. Prices are suggestions, in INR. */
@@ -59,6 +73,19 @@ export const OFFICE_TEMPLATES: OfficeTemplate[] = [
     description:
       "Give every class its own channel, run live and recorded lessons, share notices with parents and sell books and uniforms, without juggling WhatsApp groups.",
     idealFor: ["K-12 schools", "Pre-schools and play schools", "International and CBSE/ICSE schools"],
+    fields: [
+      { key: "schoolName", label: "School name", type: "text", required: true, placeholder: "e.g. Vidya Mandir Public School" },
+      {
+        key: "board",
+        label: "Board / curriculum",
+        type: "select",
+        required: true,
+        options: ["CBSE", "ICSE", "State Board", "IB / Cambridge", "Pre-school / Montessori", "Other"],
+      },
+      { key: "grades", label: "Classes / grades offered", type: "text", required: true, placeholder: "e.g. Nursery to Class 10" },
+      { key: "city", label: "City", type: "text", required: true, placeholder: "e.g. Bengaluru" },
+      { key: "monthlyFee", label: "Typical fee (₹)", type: "number", placeholder: "e.g. 4500", helperText: "Optional monthly or term fee estimate" },
+    ],
     includes: [
       { title: "Class channels", body: "A channel per class and section for homework, notices and doubts." },
       { title: "Parent community", body: "A separate space for announcements, PTM schedules and circulars." },
@@ -85,6 +112,18 @@ export const OFFICE_TEMPLATES: OfficeTemplate[] = [
     description:
       "Run your tuition batches online: live classes, recorded lessons, tests and 1:1 doubt calls, with monthly fees collected automatically.",
     idealFor: ["Home and online tutors", "Subject teachers", "Language tutors"],
+    fields: [
+      { key: "subjects", label: "Subjects taught", type: "text", required: true, placeholder: "e.g. Mathematics, Physics" },
+      { key: "levels", label: "Classes or exams", type: "text", required: true, placeholder: "e.g. Class 9–12, CBSE" },
+      {
+        key: "batchFormat",
+        label: "Batch format",
+        type: "select",
+        required: true,
+        options: ["Live online batches", "In-person + recorded", "1:1 tuition", "Hybrid"],
+      },
+      { key: "monthlyFee", label: "Monthly fee per student (₹)", type: "number", required: true, placeholder: "e.g. 1500" },
+    ],
     includes: [
       { title: "Batch channels", body: "One channel per batch for notes, homework and questions." },
       { title: "Recorded course", body: "Chapter-wise video lessons students can rewatch." },
@@ -111,6 +150,18 @@ export const OFFICE_TEMPLATES: OfficeTemplate[] = [
     description:
       "For coaching centres preparing students for exams: structured courses, mock-test series, mentor calls and a community where toppers help juniors.",
     idealFor: ["JEE, NEET and CUET coaching", "Government exam prep", "Skill-certification institutes"],
+    fields: [
+      { key: "instituteName", label: "Institute name", type: "text", required: true, placeholder: "e.g. Apex Scholars Academy" },
+      { key: "targetExams", label: "Target exams", type: "text", required: true, placeholder: "e.g. JEE, NEET, CUET" },
+      {
+        key: "mode",
+        label: "Delivery mode",
+        type: "select",
+        required: true,
+        options: ["Online", "Offline centre", "Hybrid"],
+      },
+      { key: "courseFee", label: "Flagship course fee (₹)", type: "number", required: true, placeholder: "e.g. 24999" },
+    ],
     includes: [
       { title: "Course library", body: "Subject-wise courses with chapters and resources." },
       { title: "Test series", body: "Sell mock-test packs as digital products." },
@@ -137,6 +188,18 @@ export const OFFICE_TEMPLATES: OfficeTemplate[] = [
     description:
       "Teach live and recorded classes, run recitals and workshops, and sell instruments or costumes, all from your academy's office.",
     idealFor: ["Music schools", "Dance studios", "Art and drama academies"],
+    fields: [
+      { key: "academyName", label: "Academy name", type: "text", required: true, placeholder: "e.g. Swara Kala Studio" },
+      { key: "artForms", label: "Art forms taught", type: "text", required: true, placeholder: "e.g. Guitar, Hindustani vocals, Kathak" },
+      {
+        key: "ageGroup",
+        label: "Student age group",
+        type: "select",
+        required: true,
+        options: ["Kids (4–12)", "Teens & adults", "All ages"],
+      },
+      { key: "monthlyFee", label: "Monthly membership fee (₹)", type: "number", required: true, placeholder: "e.g. 2000" },
+    ],
     includes: [
       { title: "Level-wise courses", body: "Beginner to advanced lessons, recorded and live." },
       { title: "Practice community", body: "Students share practice videos and get feedback." },
@@ -163,6 +226,23 @@ export const OFFICE_TEMPLATES: OfficeTemplate[] = [
     description:
       "Sell training programs, run live workouts and recommend the supplements and gear you trust from Garage Shop.",
     idealFor: ["Personal trainers", "Online fitness coaches", "Gyms and studios"],
+    fields: [
+      {
+        key: "specialty",
+        label: "Training focus",
+        type: "select",
+        required: true,
+        options: ["Strength & conditioning", "Fat loss & HIIT", "Mobility & functional", "Sports performance", "General fitness"],
+      },
+      { key: "programName", label: "Primary program name", type: "text", required: true, placeholder: "e.g. 12-week strength program" },
+      { key: "coachingPrice", label: "Monthly coaching price (₹)", type: "number", required: true, placeholder: "e.g. 3999" },
+      {
+        key: "checkInDuration",
+        label: "1:1 check-in call length",
+        type: "select",
+        options: ["15 min", "20 min", "30 min", "45 min"],
+      },
+    ],
     includes: [
       { title: "Training programs", body: "Week-by-week plans with videos." },
       { title: "Live workouts", body: "Group sessions with Buy Now for your programs." },
@@ -189,6 +269,23 @@ export const OFFICE_TEMPLATES: OfficeTemplate[] = [
     description:
       "Run daily live classes, sell recorded series and retreats, and build a community around your practice.",
     idealFor: ["Yoga teachers", "Meditation and breathwork guides", "Wellness studios"],
+    fields: [
+      {
+        key: "practiceStyle",
+        label: "Practice style",
+        type: "select",
+        required: true,
+        options: ["Hatha / Ashtanga", "Vinyasa flow", "Pranayama & meditation", "Prenatal / therapeutic", "Mixed wellness"],
+      },
+      { key: "scheduleWindow", label: "Live class timing", type: "text", required: true, placeholder: "e.g. Mon–Sat, 6:30 AM IST" },
+      { key: "membershipFee", label: "Monthly class membership (₹)", type: "number", required: true, placeholder: "e.g. 1200" },
+      {
+        key: "welcomeNote",
+        label: "Welcome note for members",
+        type: "textarea",
+        placeholder: "What beginners should bring or expect in their first week",
+      },
+    ],
     includes: [
       { title: "Daily live classes", body: "Scheduled sessions members join from anywhere." },
       { title: "Recorded series", body: "Themed series such as morning flow or back care." },
@@ -215,6 +312,24 @@ export const OFFICE_TEMPLATES: OfficeTemplate[] = [
     description:
       "Sell consulting calls and packages, offer templates and toolkits, and give each client a private space for updates.",
     idealFor: ["Business and strategy consultants", "CAs, lawyers and advisors", "Career coaches"],
+    fields: [
+      { key: "expertise", label: "Consulting area", type: "text", required: true, placeholder: "e.g. B2B growth, Tax & GST, Career coaching" },
+      {
+        key: "callDuration",
+        label: "Paid call duration",
+        type: "select",
+        required: true,
+        options: ["30 min", "45 min", "60 min", "90 min"],
+      },
+      { key: "callFee", label: "Call fee (₹)", type: "number", required: true, placeholder: "e.g. 2500" },
+      {
+        key: "bio",
+        label: "Short bio / credentials",
+        type: "textarea",
+        required: true,
+        placeholder: "Your experience and what clients get out of a session",
+      },
+    ],
     includes: [
       { title: "Bookable calls", body: "Discovery and paid calls with your calendar." },
       { title: "Packages", body: "Multi-session engagements with one payment." },
@@ -241,6 +356,18 @@ export const OFFICE_TEMPLATES: OfficeTemplate[] = [
     description:
       "Turn buyers into a community: product launches, live selling, recipes or how-tos, and loyal customers who come back.",
     idealFor: ["Food, wellness and beauty brands", "Home-grown and organic brands", "Brands already on Garage Shop"],
+    fields: [
+      { key: "brandName", label: "Brand name", type: "text", required: true, placeholder: "e.g. Sattva Farms" },
+      {
+        key: "productCategory",
+        label: "Product category",
+        type: "select",
+        required: true,
+        options: ["Food & beverages", "Skincare & beauty", "Wellness & supplements", "Apparel & accessories", "Home & lifestyle", "Other"],
+      },
+      { key: "heroProduct", label: "Flagship product & price", type: "text", required: true, placeholder: "e.g. A2 Bilona Ghee, 500 ml — ₹1,799" },
+      { key: "supportEmail", label: "Customer support email or handle", type: "text", placeholder: "e.g. care@sattvafarms.in" },
+    ],
     includes: [
       { title: "Product store", body: "Your catalogue, with UPI and card checkout." },
       { title: "Live selling", body: "Go live and pin products viewers can buy." },
@@ -267,6 +394,24 @@ export const OFFICE_TEMPLATES: OfficeTemplate[] = [
     description:
       "Bring your followers from Instagram or YouTube into a community you own, with a paid tier, live sessions and digital products.",
     idealFor: ["YouTubers and Instagram creators", "Newsletter writers", "Podcasters"],
+    fields: [
+      { key: "topic", label: "Community topic", type: "text", required: true, placeholder: "e.g. Photography, Indie hacking, Personal finance" },
+      {
+        key: "primaryPlatform",
+        label: "Where your audience knows you",
+        type: "select",
+        required: true,
+        options: ["Instagram", "YouTube", "X / Twitter", "LinkedIn", "Newsletter / Podcast", "Other"],
+      },
+      { key: "membershipFee", label: "Paid tier monthly price (₹)", type: "number", required: true, placeholder: "e.g. 499" },
+      {
+        key: "memberPerks",
+        label: "What paid members get",
+        type: "textarea",
+        required: true,
+        placeholder: "e.g. Weekly AMA, preset pack, private inner-circle channel",
+      },
+    ],
     includes: [
       { title: "Free and paid tiers", body: "An open space plus a paid inner circle." },
       { title: "Live sessions", body: "AMAs and behind-the-scenes streams." },
@@ -291,4 +436,12 @@ export function getTemplate(slug: string): OfficeTemplate | undefined {
 
 export function templatesIn(category: TemplateCategory | "all"): OfficeTemplate[] {
   return category === "all" ? OFFICE_TEMPLATES : OFFICE_TEMPLATES.filter((t) => t.category === category);
+}
+
+/** Required basic fields for `template` that are still blank in `values`. */
+export function missingRequiredFields(
+  template: OfficeTemplate,
+  values: Record<string, string>
+): TemplateField[] {
+  return template.fields.filter((f) => f.required && !(values[f.key] ?? "").trim());
 }

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { SIGN_IN_HREF, startFreeHref } from "@/lib/links";
-import { OFFICE_TEMPLATES, TEMPLATE_CATEGORIES, getTemplate, templatesIn } from "@/lib/templates";
+import { OFFICE_TEMPLATES, TEMPLATE_CATEGORIES, getTemplate, missingRequiredFields, templatesIn } from "@/lib/templates";
 
 describe("startFreeHref", () => {
   it("opens this site's dashboard, not the Garage app", () => {
@@ -35,6 +35,33 @@ describe("office templates", () => {
       expect(t.channels.length).toBeGreaterThanOrEqual(3);
       expect(t.accent).toMatch(/^#[0-9a-f]{6}$/i);
     }
+  });
+
+  it("defines unique basic setup fields for every template", () => {
+    for (const t of OFFICE_TEMPLATES) {
+      expect(t.fields.length).toBeGreaterThanOrEqual(3);
+      expect(t.fields.some((f) => f.required)).toBe(true);
+      const keys = t.fields.map((f) => f.key);
+      expect(new Set(keys).size).toBe(keys.length);
+      for (const f of t.fields) {
+        if (f.type === "select") {
+          expect(f.options?.length).toBeGreaterThanOrEqual(2);
+        }
+      }
+    }
+  });
+
+  it("reports missing required basic fields", () => {
+    const school = getTemplate("school")!;
+    expect(missingRequiredFields(school, {}).map((f) => f.key)).toEqual(["schoolName", "board", "grades", "city"]);
+    expect(
+      missingRequiredFields(school, {
+        schoolName: "Sunrise School",
+        board: "CBSE",
+        grades: "1 to 10",
+        city: "Pune",
+      })
+    ).toEqual([]);
   });
 
   it("files every template under a known category", () => {
