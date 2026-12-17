@@ -3,15 +3,12 @@ import { SIGN_IN_HREF, startFreeHref } from "@/lib/links";
 import { OFFICE_TEMPLATES, TEMPLATE_CATEGORIES, getTemplate, templatesIn } from "@/lib/templates";
 
 describe("startFreeHref", () => {
-  it("opens new-office setup on this site's dashboard, not the Garage app", () => {
-    expect(startFreeHref()).toBe("/dashboard?new=1");
+  it("opens this site's dashboard, not the Garage app", () => {
+    expect(startFreeHref()).toBe("/dashboard");
   });
 
-  it("carries the chosen template into new-office setup", () => {
-    const url = new URL(startFreeHref({ template: "school" }), "https://offices.garage.app");
-    expect(url.pathname).toBe("/dashboard");
-    expect(url.searchParams.get("new")).toBe("1");
-    expect(url.searchParams.get("template")).toBe("school");
+  it("carries the chosen template, to add to the office", () => {
+    expect(startFreeHref({ template: "school" })).toBe("/dashboard?template=school");
   });
 
   it("signs in to the dashboard", () => {

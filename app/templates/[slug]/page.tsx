@@ -96,7 +96,7 @@ export default async function OfficeTemplatePage({ params }: { params: Promise<P
 
       {/* What's included */}
       <Section>
-        <SectionHeading eyebrow="What's included" title={`Your ${template.name.toLowerCase()} office comes with`} />
+        <SectionHeading eyebrow="What's included" title={`The ${template.name} template comes with`} />
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {template.includes.map((i) => (
             <Card key={i.title} className="flex flex-col gap-2">
@@ -153,8 +153,8 @@ export default async function OfficeTemplatePage({ params }: { params: Promise<P
 
       <div className={related.length > 0 ? "pt-16 sm:pt-24" : undefined}>
         <FinalCta
-          title={`Open your ${template.name.toLowerCase()} office today`}
-          body="Sign in with Garage and we'll set up this template for you. It's free to start."
+          title={`Add the ${template.name} template to your office`}
+          body="Sign in with Garage and add it to your office, alongside any other templates. It's free to start."
           template={template.slug}
         />
       </div>

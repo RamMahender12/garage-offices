@@ -44,7 +44,7 @@ export default function Hero() {
         </div>
         <div className="flex flex-col gap-3">
           <TemplatePreview template={school} />
-          <p className="text-center text-[12px] text-[#8b867b]">Example: an office made from the School template</p>
+          <p className="text-center text-[12px] text-[#8b867b]">Example: an office with the School template</p>
         </div>
       </Container>
     </section>

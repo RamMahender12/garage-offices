@@ -4,12 +4,12 @@ import { ButtonLink, Section } from "./ui";
 
 export default function FinalCta({
   title = "Open your office today",
-  body = "Sign in with Garage, pick a template and share your link. It's free to start.",
+  body = "Sign in with Garage, add templates for what you run and share your link. It's free to start.",
   template,
 }: {
   title?: string;
   body?: string;
-  /** Template slug to carry into office creation. */
+  /** Template slug to add to the office. */
   template?: string;
 }) {
   return (

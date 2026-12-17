@@ -25,14 +25,16 @@ seller sites, through the Garage API's `/auth/request-otp` and `/auth/verify-otp
 The dashboard (`components/Dashboard.tsx`) shows:
 
 - **Your offices** (from `/auth/me`): each office's plan, its price, the Garage fee on sales and the member limit
-  (from `lib/pricing.ts`), the setup steps of the template it started from, and what upgrading would change.
+  (from `lib/pricing.ts`), and what upgrading would change.
 - **Payouts** (`components/Payouts.tsx`): each office's paid orders from its communities, courses, workshops and
   digital products (`/feed/founder/invoices`, the founder Orders data the Garage app shows): total sales, the last 30
   days, the plan's Garage fee and the estimated payout, per currency, plus the latest 10 orders. The API has no
   settlement records, so the payout is an estimate before payment-gateway charges and GST (`lib/payouts.ts`).
-- **Create an office** (`?new=1`, or when you have none yet): pick a template, name it, and it's created on the free
-  Starter plan with the same calls the Garage app makes (`lib/garage-api.ts`). "Start for free" on a template page
-  preselects that template.
+- **Templates**: one office holds many templates (a school can also run tutor batches and a community). Each office
+  card lists its templates with their setup steps; add more or remove one. The API can't store them yet, so they're
+  kept in the browser (`lib/office-templates.ts`).
+- **Create an office** (when you have none yet): name it, and it's created on the free Starter plan with the same
+  calls the Garage app makes (`lib/garage-api.ts`). "Start for free" on a template page offers to add that template.
 - Offices you're only a member of, listed separately.
 
 - Already signed in to the app? It skips the login and goes straight to office creation.
@@ -40,8 +42,8 @@ The dashboard (`components/Dashboard.tsx`) shows:
 - The links are built in `lib/links.ts`. The `redirect` they carry is a path inside the app, which is what the
   app's `safeRedirect` (in its `lib/deeplink.ts`) allows.
 
-The app's office creation already turns on the free Starter plan for `?plan=starter`. It does not read `?template=`
-yet: applying a template's channels, classes and sample offers there is the next step on the app side.
+Templates are a setup guide on this site for now: adding one doesn't yet create its channels, classes and sample
+offers in the office. That needs the Garage API to support templates.
 
 ## Getting started
 

@@ -3,7 +3,8 @@
  *
  * "Sign in" and "Start for free" stay on this site: they open the dashboard (/dashboard). Signed out, the login
  * popup (components/LoginDialog.tsx) catches the click and opens the dashboard once the code checks out.
- * "Start for free" opens the dashboard's new-office setup, with the chosen template preselected.
+ * "Start for free" opens the dashboard too: creating the office if there isn't one yet, and offering to add the chosen
+ * template to it. One office holds many templates.
  */
 
 /** The Garage app, for the pages this site doesn't have (demo booking, privacy policy). */
@@ -19,11 +20,9 @@ export interface StartOptions {
   template?: string;
 }
 
-/** "Start for free": the dashboard's new-office setup, on the free Starter plan. */
+/** "Start for free": the dashboard, offering to add `template` to the office (created first, on Starter, if need be). */
 export function startFreeHref({ template }: StartOptions = {}): string {
-  const params = new URLSearchParams({ new: "1" });
-  if (template) params.set("template", template);
-  return `${DASHBOARD_PATH}?${params.toString()}`;
+  return template ? `${DASHBOARD_PATH}?${new URLSearchParams({ template })}` : DASHBOARD_PATH;
 }
 
 /** "Sign in": the dashboard. */

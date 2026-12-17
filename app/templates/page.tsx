@@ -16,8 +16,8 @@ export default function OfficeTemplatesPage() {
       <Section className="pt-32 sm:pt-40">
         <SectionHeading
           eyebrow="Templates"
-          title="Pick a template, open your office"
-          body="Each template sets up the channels, classes, events and sample offers that kind of organisation needs. Everything can be changed later."
+          title="Templates for everything you run"
+          body="One office holds as many templates as you need: a school, tutor batches, a community and more. Each one adds the channels, classes, events and sample offers it needs. Everything can be changed later."
         />
         <TemplatesGallery />
       </Section>

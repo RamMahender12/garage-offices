@@ -10,7 +10,7 @@ export default function TemplatesShowcase() {
       <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
         <SectionHeading
           eyebrow="Templates"
-          title="Start from an office made for you"
+          title="Templates made for what you run"
           body="Schools, tutors, coaching institutes, academies, coaches and brands each get channels, classes and sample offers set up for how they work."
           className="mb-0 sm:mb-0"
         />

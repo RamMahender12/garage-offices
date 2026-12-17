@@ -23,7 +23,7 @@ export const WHAT_IS = {
   eyebrow: "What is Garage Offices?",
   title: "Your organisation's online office, ready in minutes",
   body:
-    "An office is a private online space you run under your own name. Your people join it, learn in it, talk in it and pay you in it. You pick a template, add your classes or products, and share one link.",
+    "An office is a private online space you run under your own name. Your people join it, learn in it, talk in it and pay you in it. You add templates for what you run, like a school, tutor batches or a community, then your classes or products, and share one link.",
   points: [
     { title: "Your people in one place", body: "Students, parents, members or customers join with one link and one login." },
     { title: "Teach and meet live", body: "Live classes and sessions, with recordings saved for later." },

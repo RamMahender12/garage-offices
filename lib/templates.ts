@@ -1,6 +1,7 @@
 /**
- * Garage Offices templates: ready-made offices for one kind of business. Shown on /templates and
- * /templates/<slug>; the slug is passed to office creation (see lib/links.ts).
+ * Garage Offices templates: ready-made setups for one kind of business. One office holds many of them (see
+ * lib/office-templates.ts). Shown on /templates and /templates/<slug>; "Start for free" there passes the slug to the
+ * dashboard, which adds it to the office (see lib/links.ts).
  *
  * Each template is built only from what an office already has: community channels, courses, live streams, events,
  * services (bookable calls), digital products, Garage Shop products and recurring billing.
