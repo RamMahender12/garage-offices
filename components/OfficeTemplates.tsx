@@ -1,7 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useState, type FormEvent } from "react";
-import { ArrowRight, Check, ChevronDown, Pencil, Plus, X } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, Check, ChevronDown, Paintbrush, Pencil, Plus, X } from "lucide-react";
 import {
   OFFICE_TEMPLATES_CHANGED,
   addOfficeTemplate,
@@ -11,7 +12,9 @@ import {
   setOfficeTemplateFields,
   type TemplateFieldValues,
 } from "@/lib/office-templates";
+import { CUSTOMIZATION_CHANGED, customizedFields } from "@/lib/template-customization";
 import {
+  BLANK_TEMPLATE,
   OFFICE_TEMPLATES,
   TEMPLATE_CATEGORIES,
   getTemplate,
@@ -68,15 +71,21 @@ export default function OfficeTemplates({
 
   useEffect(() => {
     window.addEventListener(OFFICE_TEMPLATES_CHANGED, sync);
+    window.addEventListener(CUSTOMIZATION_CHANGED, sync);
     window.addEventListener("storage", sync);
     return () => {
       window.removeEventListener(OFFICE_TEMPLATES_CHANGED, sync);
+      window.removeEventListener(CUSTOMIZATION_CHANGED, sync);
       window.removeEventListener("storage", sync);
     };
   }, [sync]);
 
-  const added = slugs.map(getTemplate).filter((t): t is OfficeTemplate => t !== undefined);
-  const available = OFFICE_TEMPLATES.filter((t) => !slugs.includes(t.slug));
+  // Each template with the setup fields the founder customized for this office.
+  const added = slugs
+    .map(getTemplate)
+    .filter((t): t is OfficeTemplate => t !== undefined)
+    .map((t) => ({ ...t, fields: customizedFields(orgId, t) }));
+  const available = [BLANK_TEMPLATE, ...OFFICE_TEMPLATES].filter((t) => !slugs.includes(t.slug));
   const showPicker = added.length === 0 || picking;
 
   function selectTemplate(template: OfficeTemplate) {
@@ -158,6 +167,12 @@ export default function OfficeTemplates({
                   </div>
 
                   <div className="flex items-center gap-1">
+                    <Link
+                      href={`/dashboard/customize?${new URLSearchParams({ office: orgId, template: t.slug, name: officeName })}`}
+                      className="inline-flex h-8 items-center gap-1.5 rounded-full bg-marker px-3 text-[12px] font-semibold text-black hover:bg-amber"
+                    >
+                      <Paintbrush className="h-3 w-3" /> Customize
+                    </Link>
                     {!isEditing && (
                       <button
                         type="button"

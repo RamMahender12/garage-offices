@@ -43,7 +43,8 @@ export type TemplateIcon =
   | "agency"
   | "cohort"
   | "alumni"
-  | "sports";
+  | "sports"
+  | "blank";
 
 export type TemplateFieldType = "text" | "textarea" | "number" | "select";
 
@@ -450,8 +451,25 @@ const BASE_TEMPLATES: OfficeTemplate[] = [
 
 export const OFFICE_TEMPLATES: OfficeTemplate[] = [...BASE_TEMPLATES, ...MORE_TEMPLATES];
 
+/** An empty starting point the founder builds up in the customizer. Not listed on /templates. */
+export const BLANK_TEMPLATE: OfficeTemplate = {
+  slug: "blank",
+  name: "Blank",
+  category: "business",
+  icon: "blank",
+  accent: "#fbd10d",
+  tagline: "Start empty and add only the sections you need",
+  description: "No sample content. Add your own sections, offers, fields and channels in the customizer.",
+  idealFor: [],
+  fields: [],
+  includes: [],
+  sampleOffers: [],
+  channels: ["#announcements"],
+  preview: { live: "", event: "" },
+};
+
 export function getTemplate(slug: string): OfficeTemplate | undefined {
-  return OFFICE_TEMPLATES.find((t) => t.slug === slug);
+  return slug === BLANK_TEMPLATE.slug ? BLANK_TEMPLATE : OFFICE_TEMPLATES.find((t) => t.slug === slug);
 }
 
 export function templatesIn(category: TemplateCategory | "all"): OfficeTemplate[] {

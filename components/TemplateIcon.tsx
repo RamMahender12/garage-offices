@@ -1,5 +1,6 @@
 import {
   Apple,
+  FilePlus2,
   BookOpen,
   Camera,
   ChefHat,
@@ -29,6 +30,7 @@ import type { TemplateIcon as TemplateIconName } from "@/lib/templates";
 import { cn } from "@/lib/utils";
 
 const ICONS: Record<TemplateIconName, LucideIcon> = {
+  blank: FilePlus2,
   school: School,
   tutor: BookOpen,
   institute: GraduationCap,
