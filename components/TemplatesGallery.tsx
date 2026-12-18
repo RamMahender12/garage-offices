@@ -24,8 +24,8 @@ export default function TemplatesGallery() {
             className={cn(
               "rounded-full px-4 py-2 text-[14px] font-medium transition-colors",
               category === f.id
-                ? "bg-[#17150f] text-white"
-                : "border border-[#ebe4d3] bg-white text-[#4a463e] hover:border-[#d9d1bd]"
+                ? "bg-marker text-black"
+                : "border border-rule bg-sheet text-graphite hover:border-line"
             )}
           >
             {f.label}

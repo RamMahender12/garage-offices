@@ -15,30 +15,30 @@ export function TemplatePreview({ template, className }: { template: OfficeTempl
         className="absolute -inset-4 rounded-[36px] opacity-60 blur-2xl"
         style={{ background: `radial-gradient(60% 60% at 50% 40%, ${accent}33, transparent)` }}
       />
-      <div className="relative overflow-hidden rounded-[22px] border border-[#e3dccb] bg-white shadow-[0_30px_80px_-30px_rgba(23,21,15,0.35)]">
+      <div className="relative overflow-hidden rounded-[12px] border border-rule bg-sheet shadow-[0_30px_80px_-30px_rgba(0,0,0,0.85)]">
         {/* Browser bar */}
-        <div className="flex items-center gap-2 border-b border-[#efe9db] bg-[#f7f3ea] px-4 py-3">
+        <div className="flex items-center gap-2 border-b border-rule bg-sheet px-4 py-3">
           <span className="size-2.5 rounded-full bg-[#ff5f57]" />
           <span className="size-2.5 rounded-full bg-[#febc2e]" />
           <span className="size-2.5 rounded-full bg-[#28c840]" />
-          <span className="ml-3 truncate rounded-full bg-white px-3 py-1 text-[11px] text-[#8b867b]">
+          <span className="ml-3 truncate rounded-full bg-paper px-3 py-1 text-[11px] text-faint">
             my.garage.app/{template.slug}
           </span>
         </div>
 
         <div className="grid grid-cols-[132px_1fr] sm:grid-cols-[160px_1fr]">
           {/* Sidebar */}
-          <div className="flex flex-col gap-1 border-r border-[#efe9db] bg-[#fbf8f1] p-3">
+          <div className="flex flex-col gap-1 border-r border-rule bg-paper p-3">
             <div className="mb-2 flex items-center gap-2">
               <TemplateIcon name={template.icon} accent={accent} className="size-8 rounded-xl [&_svg]:size-4" />
-              <span className="truncate text-[12px] font-semibold text-[#17150f]">{template.name}</span>
+              <span className="truncate text-[12px] font-semibold text-ink">{template.name}</span>
             </div>
             {template.channels.slice(0, 6).map((c, i) => (
               <span
                 key={c}
                 className={cn(
                   "flex items-center gap-1 truncate rounded-lg px-2 py-1.5 text-[11px]",
-                  i === 0 ? "bg-white font-semibold text-[#17150f]" : "text-[#6b665c]"
+                  i === 0 ? "bg-sheet-2 font-semibold text-ink" : "text-graphite"
                 )}
               >
                 <Hash className="size-3 shrink-0" />
@@ -61,17 +61,17 @@ export function TemplatePreview({ template, className }: { template: OfficeTempl
               </div>
             </div>
             {template.sampleOffers.map((o) => (
-              <div key={o.name} className="flex items-center justify-between gap-3 rounded-2xl border border-[#efe9db] p-3">
+              <div key={o.name} className="flex items-center justify-between gap-3 rounded-2xl border border-rule p-3">
                 <div className="min-w-0">
-                  <p className="truncate text-[12px] font-semibold text-[#17150f]">{o.name}</p>
-                  <p className="text-[11px] text-[#8b867b]">{o.type}</p>
+                  <p className="truncate text-[12px] font-semibold text-ink">{o.name}</p>
+                  <p className="text-[11px] text-faint">{o.type}</p>
                 </div>
                 <span className="shrink-0 rounded-full px-2.5 py-1 text-[11px] font-semibold" style={{ backgroundColor: `${accent}14`, color: accent }}>
                   {o.price}
                 </span>
               </div>
             ))}
-            <div className="flex items-center gap-2 rounded-2xl bg-[#fbf8f1] p-3 text-[11px] text-[#6b665c]">
+            <div className="flex items-center gap-2 rounded-2xl bg-sheet-2 p-3 text-[11px] text-graphite">
               <CalendarDays className="size-3.5" /> Next: {template.preview.event}
             </div>
           </div>

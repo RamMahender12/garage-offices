@@ -6,7 +6,7 @@ import { ButtonLink, Section, SectionHeading } from "./ui";
 /** Landing-page section: the first six templates and a link to all of them. */
 export default function TemplatesShowcase() {
   return (
-    <Section id="templates" className="bg-white">
+    <Section id="templates" className="bg-sheet">
       <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
         <SectionHeading
           eyebrow="Templates"

@@ -28,10 +28,10 @@ function RangeField({
   return (
     <div className="flex flex-col gap-3">
       <div className="flex items-baseline justify-between gap-3">
-        <label htmlFor={id} className="text-[14px] text-[#4a463e]">
+        <label htmlFor={id} className="text-[14px] text-graphite">
           {label}
         </label>
-        <span className="text-[20px] font-bold text-[#17150f]">{display}</span>
+        <span className="text-[20px] font-bold text-ink">{display}</span>
       </div>
       <input
         id={id}
@@ -41,7 +41,7 @@ function RangeField({
         step={step}
         value={value}
         onChange={(e) => onChange(Number(e.target.value))}
-        className="w-full accent-[#17150f]"
+        className="w-full accent-marker"
       />
     </div>
   );
@@ -64,7 +64,7 @@ export default function PlanCalculator() {
         title="Which plan is right for you?"
         body="Move the sliders to match your organisation. We'll show what each plan costs per month, subscription plus Garage fees."
       />
-      <div className="grid gap-8 rounded-[26px] border border-[#ebe4d3] bg-white p-6 sm:p-9 lg:grid-cols-[1fr_1.2fr]">
+      <div className="grid gap-8 rounded-[12px] border border-rule bg-sheet p-6 sm:p-9 lg:grid-cols-[1fr_1.2fr]">
         <div className="flex flex-col gap-8">
           <RangeField
             label="Monthly sales and fees collected"
@@ -84,12 +84,12 @@ export default function PlanCalculator() {
             step={10}
             display={members.toLocaleString("en-IN")}
           />
-          <label className="flex items-center gap-3 text-[14px] text-[#4a463e]">
+          <label className="flex items-center gap-3 text-[14px] text-graphite">
             <input
               type="checkbox"
               checked={billing === "yearly"}
               onChange={(e) => setBilling(e.target.checked ? "yearly" : "monthly")}
-              className="size-4 accent-[#17150f]"
+              className="size-4 accent-marker"
             />
             Pay yearly (2 months free)
           </label>
@@ -103,7 +103,7 @@ export default function PlanCalculator() {
                 key={c.plan.id}
                 className={cn(
                   "flex items-center justify-between gap-4 rounded-2xl border p-4",
-                  isBest ? "border-[#17150f] bg-[#17150f] text-white" : "border-[#ebe4d3] bg-[#fbf8f1] text-[#17150f]",
+                  isBest ? "border-marker bg-marker text-black" : "border-rule bg-sheet text-ink",
                   !c.eligible && "opacity-50"
                 )}
               >
@@ -111,12 +111,12 @@ export default function PlanCalculator() {
                   <p className="flex items-center gap-2 text-[15px] font-semibold">
                     {c.plan.name}
                     {isBest && (
-                      <span className="rounded-full bg-[#f2c230] px-2 py-0.5 text-[10px] font-bold uppercase text-[#17150f]">
+                      <span className="rounded-full bg-black px-2 py-0.5 text-[10px] font-bold uppercase text-marker">
                         Best for you
                       </span>
                     )}
                   </p>
-                  <p className={cn("text-[12px]", isBest ? "text-white/65" : "text-[#6b665c]")}>
+                  <p className={cn("text-[12px]", isBest ? "text-black/65" : "text-graphite")}>
                     {c.eligible
                       ? `${formatInr(c.subscription)} plan + ${formatInr(c.fees)} fees`
                       : `Up to ${c.plan.memberLimit} members only`}
@@ -124,12 +124,12 @@ export default function PlanCalculator() {
                 </div>
                 <p className="shrink-0 text-[19px] font-bold">
                   {c.eligible ? formatInr(c.total) : "—"}
-                  {c.eligible && <span className={cn("text-[12px] font-normal", isBest ? "text-white/65" : "text-[#6b665c]")}> /mo</span>}
+                  {c.eligible && <span className={cn("text-[12px] font-normal", isBest ? "text-black/65" : "text-graphite")}> /mo</span>}
                 </p>
               </div>
             );
           })}
-          <p className="text-[12px] text-[#8b867b]">Before 18% GST and payment-gateway charges, which are the same on every plan.</p>
+          <p className="text-[12px] text-faint">Before 18% GST and payment-gateway charges, which are the same on every plan.</p>
         </div>
       </div>
     </Section>

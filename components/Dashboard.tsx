@@ -56,7 +56,7 @@ export default function Dashboard() {
       <Shell>
         <Card className="mx-auto max-w-[480px] text-center">
           <h1 className="text-[24px] font-bold tracking-[-0.5px]">Sign in to your dashboard</h1>
-          <p className="mt-2 text-[15px] text-[#6b665c]">See your offices, your plan and what to set up next.</p>
+          <p className="mt-2 text-[15px] text-graphite">See your offices, your plan and what to set up next.</p>
           <ButtonLink href={DASHBOARD_PATH} className="mt-6">
             Sign in
           </ButtonLink>
@@ -68,7 +68,7 @@ export default function Dashboard() {
     return (
       <Shell>
         <Card className="text-center">
-          <p className="text-[15px] text-[#b42318]">{error}</p>
+          <p className="text-[15px] text-danger">{error}</p>
           <button onClick={load} className="mt-4 text-[14px] font-semibold underline">
             Try again
           </button>
@@ -80,7 +80,7 @@ export default function Dashboard() {
     return (
       <Shell>
         <div className="flex justify-center py-20">
-          <Loader2 className="h-6 w-6 animate-spin text-[#6b665c]" />
+          <Loader2 className="h-6 w-6 animate-spin text-graphite" />
         </div>
       </Shell>
     );
@@ -116,13 +116,13 @@ export default function Dashboard() {
     <Shell>
       <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-[14px] text-[#6b665c]">{me.name ? `Welcome, ${me.name.split(" ")[0]}` : me.email}</p>
+          <p className="text-[14px] text-graphite">{me.name ? `Welcome, ${me.name.split(" ")[0]}` : me.email}</p>
           <h1 className="text-[32px] font-bold tracking-[-1px] sm:text-[40px]">{office.name}</h1>
         </div>
         <button
           type="button"
           onClick={leaveOffice}
-          className="inline-flex h-10 items-center gap-2 rounded-full border border-[#d9d1bd] bg-white px-5 text-[13px] font-semibold hover:border-[#17150f]"
+          className="inline-flex h-10 items-center gap-2 rounded-full border border-line bg-sheet px-5 text-[13px] font-semibold hover:border-marker"
         >
           <ArrowLeftRight className="h-4 w-4" /> Switch office
         </button>
@@ -130,7 +130,7 @@ export default function Dashboard() {
 
       <div className="flex flex-col gap-6">
         {pending && !officeTemplates(office.id).includes(pending.slug) && (
-          <Card className="flex flex-wrap items-center justify-between gap-3 border-[#f2c230] bg-[#fffaf0]">
+          <Card className="flex flex-wrap items-center justify-between gap-3 border-marker bg-sheet">
             <p className="text-[15px]">
               Add the <span className="font-semibold">{pending.name}</span> template to {office.name}?
             </p>
@@ -141,11 +141,11 @@ export default function Dashboard() {
                   addOfficeTemplate(office.id, pending.slug);
                   done();
                 }}
-                className="inline-flex h-10 items-center gap-2 rounded-full bg-[#17150f] px-5 text-[13px] font-semibold text-white hover:bg-[#2b281f]"
+                className="inline-flex h-10 items-center gap-2 rounded-full bg-marker px-5 text-[13px] font-semibold text-black hover:bg-amber"
               >
                 <Plus className="h-4 w-4" /> Add template
               </button>
-              <button type="button" onClick={done} className="h-10 px-3 text-[13px] font-semibold text-[#6b665c]">
+              <button type="button" onClick={done} className="h-10 px-3 text-[13px] font-semibold text-graphite">
                 Not now
               </button>
             </div>
@@ -173,7 +173,7 @@ function OfficeAvatar({ office }: { office: MyOffice }) {
     // eslint-disable-next-line @next/next/no-img-element
     <img src={office.icon} alt="" className="size-11 shrink-0 rounded-2xl object-cover" />
   ) : (
-    <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-[#17150f] text-[16px] font-bold text-[#f2c230]">
+    <span className="flex size-11 shrink-0 items-center justify-center rounded-[10px] border border-line bg-sheet-2 text-[16px] font-bold text-marker">
       {office.name.charAt(0).toUpperCase()}
     </span>
   );
@@ -189,9 +189,9 @@ function OfficeCard({ office, token, founder }: { office: MyOffice; token: strin
         <OfficeAvatar office={office} />
         <div className="min-w-0 flex-1">
           <h2 className="truncate text-[20px] font-bold">{office.name}</h2>
-          <p className="text-[13px] text-[#6b665c]">{founder ? "You founded this office" : office.guest ? "You're a guest here" : "You're a member here"}</p>
+          <p className="text-[13px] text-graphite">{founder ? "You founded this office" : office.guest ? "You're a guest here" : "You're a member here"}</p>
         </div>
-        <span className="rounded-full bg-[#f2c230]/20 px-3 py-1 text-[12px] font-semibold uppercase tracking-[0.08em] text-[#8a6500]">
+        <span className="rounded-full bg-marker/15 px-3 py-1 text-[12px] font-semibold uppercase tracking-[0.08em] text-marker">
           {plan?.name || office.planName || "No plan yet"}
         </span>
       </div>
@@ -205,18 +205,18 @@ function OfficeCard({ office, token, founder }: { office: MyOffice; token: strin
       {founder ? (
         <Payouts token={token} orgId={office.id} saleFee={plan ? plan.saleFee : null} />
       ) : (
-        <p className="rounded-2xl border border-dashed border-[#d9d1bd] p-4 text-[14px] text-[#6b665c]">
+        <p className="rounded-2xl border border-dashed border-line p-4 text-[14px] text-graphite">
           Payouts are managed by this office&apos;s founders. Create your own office to sell.
         </p>
       )}
 
       {founder && upgrades.length > 0 && (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[#17150f] p-4 text-white">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-marker p-4 text-black">
           <p className="text-[14px]">
             <span className="font-semibold">{upgrades[0].name}</span> lowers the Garage fee to{" "}
             {Math.round(upgrades[0].saleFee * 100)}%{plan?.memberLimit ? " and removes the member limit" : ""}.
           </p>
-          <Link href="/pricing" className="rounded-full bg-[#f2c230] px-4 py-2 text-[13px] font-semibold text-[#17150f]">
+          <Link href="/pricing" className="rounded-[6px] bg-black px-4 py-2 text-[13px] font-semibold text-marker">
             Compare plans
           </Link>
         </div>
@@ -227,8 +227,8 @@ function OfficeCard({ office, token, founder }: { office: MyOffice; token: strin
 
 function Stat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-2xl bg-[#fbf8f1] p-4">
-      <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-[#6b665c]">{label}</p>
+    <div className="rounded-2xl bg-sheet p-4">
+      <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-graphite">{label}</p>
       <p className="mt-1 text-[18px] font-bold">{value}</p>
     </div>
   );

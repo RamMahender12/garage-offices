@@ -34,27 +34,27 @@ export default function OfficesFooter() {
   ];
 
   return (
-    <footer className="border-t border-[#ebe4d3] bg-white">
+    <footer className="border-t border-rule bg-sheet">
       <Container className="grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div className="flex flex-col gap-4">
           <OfficesWordmark />
-          <p className="max-w-[320px] text-[14px] leading-[22px] text-[#6b665c]">
+          <p className="max-w-[320px] text-[14px] leading-[22px] text-graphite">
             The online office for schools, tutors, coaches and growing businesses. Part of Garage.
           </p>
         </div>
         {columns.map((c) => (
           <nav key={c.title} aria-label={c.title} className="flex flex-col gap-3">
-            <p className="text-[13px] font-semibold uppercase tracking-[0.08em] text-[#17150f]">{c.title}</p>
+            <p className="text-[13px] font-semibold uppercase tracking-[0.08em] text-ink">{c.title}</p>
             {c.links.map((l) => (
-              <Link key={l.label} href={l.href} className="text-[14px] text-[#6b665c] hover:text-[#17150f]">
+              <Link key={l.label} href={l.href} className="text-[14px] text-graphite hover:text-ink">
                 {l.label}
               </Link>
             ))}
           </nav>
         ))}
       </Container>
-      <Container className="border-t border-[#ebe4d3] py-6">
-        <p className="text-[12px] text-[#8b867b]">© {new Date().getFullYear()} Garage. Prices exclude GST.</p>
+      <Container className="border-t border-rule py-6">
+        <p className="text-[12px] text-faint">© {new Date().getFullYear()} Garage. Prices exclude GST.</p>
       </Container>
     </footer>
   );

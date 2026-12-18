@@ -1,7 +1,8 @@
 import { ArrowRight } from "lucide-react";
 import { startFreeHref, TALK_HREF } from "@/lib/links";
-import { ButtonLink, Section } from "./ui";
+import { ButtonLink, Container } from "./ui";
 
+/** The last page of the notebook: one line to write, one action in the margin. */
 export default function FinalCta({
   title = "Open your office today",
   body = "Sign in with Garage, add templates for what you run and share your link. It's free to start.",
@@ -13,24 +14,21 @@ export default function FinalCta({
   template?: string;
 }) {
   return (
-    <Section className="pt-0 sm:pt-0">
-      <div className="relative overflow-hidden rounded-[30px] bg-[#17150f] px-6 py-12 text-white sm:px-14 sm:py-16">
-        <div className="pointer-events-none absolute -right-24 -top-24 size-[360px] rounded-full bg-[#f2c230]/25 blur-[100px]" />
-        <div className="relative flex flex-col items-start gap-8 lg:flex-row lg:items-center lg:justify-between">
-          <div className="flex max-w-[620px] flex-col gap-3">
-            <h2 className="text-[30px] font-bold leading-[1.1] tracking-[-1px] sm:text-[42px]">{title}</h2>
-            <p className="text-[16px] leading-[26px] text-white/70 sm:text-[18px]">{body}</p>
-          </div>
-          <div className="flex flex-wrap gap-3">
-            <ButtonLink href={startFreeHref({ template })} variant="gold" size="lg">
-              Start for free <ArrowRight className="size-4" />
-            </ButtonLink>
-            <ButtonLink href={TALK_HREF} size="lg" className="border border-white/20 bg-transparent hover:bg-white/10">
-              Talk to us
-            </ButtonLink>
-          </div>
+    <section className="ruled margin-rule relative border-t border-rule py-20 [--margin:8px] sm:py-28 sm:[--margin:56px] lg:[--margin:88px]">
+      <Container className="relative flex flex-col items-start gap-8 lg:flex-row lg:items-end lg:justify-between">
+        <div className="flex max-w-[720px] flex-col gap-5">
+          <h2 className="text-balance text-[38px] font-extrabold leading-[1.02] tracking-[-0.04em] sm:text-[60px]">{title}</h2>
+          <p className="max-w-[56ch] text-[17px] leading-[32px] text-graphite sm:text-[19px]">{body}</p>
         </div>
-      </div>
-    </Section>
+        <div className="flex flex-wrap items-center gap-x-7 gap-y-4">
+          <ButtonLink href={startFreeHref({ template })} size="lg">
+            Start for free <ArrowRight className="size-4" />
+          </ButtonLink>
+          <ButtonLink href={TALK_HREF} variant="ghost" size="lg" className="px-0">
+            Talk to us
+          </ButtonLink>
+        </div>
+      </Container>
+    </section>
   );
 }

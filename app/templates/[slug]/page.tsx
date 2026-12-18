@@ -49,22 +49,22 @@ export default async function OfficeTemplatePage({ params }: { params: Promise<P
           style={{ backgroundColor: template.accent }}
         />
         <Container className="relative">
-          <Link href="/templates" className="mb-8 inline-flex items-center gap-1.5 text-[14px] font-medium text-[#6b665c] hover:text-[#17150f]">
+          <Link href="/templates" className="mb-8 inline-flex items-center gap-1.5 text-[14px] font-medium text-graphite hover:text-ink">
             <ArrowLeft className="size-4" /> All templates
           </Link>
           <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.05fr]">
             <div className="flex flex-col items-start gap-6">
               <div className="flex items-center gap-3">
                 <TemplateIcon name={template.icon} accent={template.accent} size="lg" />
-                <span className="rounded-full border border-[#ebe4d3] bg-white px-3 py-1 text-[12px] font-medium text-[#6b665c]">
+                <span className="rounded-full border border-rule bg-sheet px-3 py-1 text-[12px] font-medium text-graphite">
                   {category}
                 </span>
               </div>
-              <h1 className="text-[38px] font-bold leading-[1.06] tracking-[-1.5px] text-[#17150f] sm:text-[54px]">
+              <h1 className="text-[38px] font-bold leading-[1.06] tracking-[-1.5px] text-ink sm:text-[54px]">
                 {template.name} template
               </h1>
-              <p className="text-[20px] font-medium leading-[30px] text-[#17150f]">{template.tagline}</p>
-              <p className="max-w-[560px] text-[16px] leading-[27px] text-[#6b665c] sm:text-[17px]">{template.description}</p>
+              <p className="text-[20px] font-medium leading-[30px] text-ink">{template.tagline}</p>
+              <p className="max-w-[560px] text-[16px] leading-[27px] text-graphite sm:text-[17px]">{template.description}</p>
               <div className="flex flex-wrap gap-3">
                 <ButtonLink href={startHref} size="lg">
                   Use this template, free <ArrowRight className="size-4" />
@@ -73,7 +73,7 @@ export default async function OfficeTemplatePage({ params }: { params: Promise<P
                   See pricing
                 </ButtonLink>
               </div>
-              <p className="text-[13px] text-[#8b867b]">Sign in with your Garage account, or create one in the same step.</p>
+              <p className="text-[13px] text-faint">Sign in with your Garage account, or create one in the same step.</p>
             </div>
             <TemplatePreview template={template} />
           </div>
@@ -81,13 +81,13 @@ export default async function OfficeTemplatePage({ params }: { params: Promise<P
       </section>
 
       {/* Ideal for */}
-      <Section className="bg-white py-12 sm:py-14">
+      <Section className="bg-sheet py-12 sm:py-14">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-8">
-          <p className="shrink-0 text-[14px] font-semibold uppercase tracking-[0.1em] text-[#8a6500]">Ideal for</p>
+          <p className="shrink-0 text-[14px] font-semibold uppercase tracking-[0.1em] text-marker">Ideal for</p>
           <ul className="flex flex-wrap gap-2">
             {template.idealFor.map((who) => (
-              <li key={who} className="flex items-center gap-1.5 rounded-full bg-[#fbf8f1] px-4 py-2 text-[14px] text-[#17150f]">
-                <Check className="size-4 text-[#8a6500]" /> {who}
+              <li key={who} className="flex items-center gap-1.5 rounded-full bg-sheet px-4 py-2 text-[14px] text-ink">
+                <Check className="size-4 text-marker" /> {who}
               </li>
             ))}
           </ul>
@@ -101,8 +101,8 @@ export default async function OfficeTemplatePage({ params }: { params: Promise<P
           {template.includes.map((i) => (
             <Card key={i.title} className="flex flex-col gap-2">
               <span className="mb-2 block h-1.5 w-10 rounded-full" style={{ backgroundColor: template.accent }} />
-              <h3 className="text-[17px] font-semibold text-[#17150f]">{i.title}</h3>
-              <p className="text-[14px] leading-[22px] text-[#6b665c]">{i.body}</p>
+              <h3 className="text-[17px] font-semibold text-ink">{i.title}</h3>
+              <p className="text-[14px] leading-[22px] text-graphite">{i.body}</p>
             </Card>
           ))}
         </div>
@@ -112,36 +112,36 @@ export default async function OfficeTemplatePage({ params }: { params: Promise<P
       <Section className="pt-0 sm:pt-0">
         <div className="grid gap-4 lg:grid-cols-[0.9fr_1.1fr]">
           <Card className="flex flex-col gap-5">
-            <h3 className="text-[19px] font-semibold text-[#17150f]">Channels you start with</h3>
+            <h3 className="text-[19px] font-semibold text-ink">Channels you start with</h3>
             <ul className="flex flex-wrap gap-2">
               {template.channels.map((c) => (
-                <li key={c} className="flex items-center gap-1 rounded-full border border-[#ebe4d3] px-3 py-1.5 text-[14px] text-[#4a463e]">
-                  <Hash className="size-3.5 text-[#8b867b]" /> {c.replace(/^#/, "")}
+                <li key={c} className="flex items-center gap-1 rounded-full border border-rule px-3 py-1.5 text-[14px] text-graphite">
+                  <Hash className="size-3.5 text-faint" /> {c.replace(/^#/, "")}
                 </li>
               ))}
             </ul>
-            <p className="text-[13px] text-[#8b867b]">Rename, add or remove channels any time.</p>
+            <p className="text-[13px] text-faint">Rename, add or remove channels any time.</p>
           </Card>
           <Card className="flex flex-col gap-5">
-            <h3 className="text-[19px] font-semibold text-[#17150f]">How this office can earn</h3>
-            <ul className="flex flex-col divide-y divide-[#ebe4d3]">
+            <h3 className="text-[19px] font-semibold text-ink">How this office can earn</h3>
+            <ul className="flex flex-col divide-y divide-rule">
               {template.sampleOffers.map((o) => (
                 <li key={o.name} className="flex items-center justify-between gap-4 py-3.5">
                   <div className="min-w-0">
-                    <p className="text-[15px] font-medium text-[#17150f]">{o.name}</p>
-                    <p className="text-[13px] text-[#8b867b]">{o.type}</p>
+                    <p className="text-[15px] font-medium text-ink">{o.name}</p>
+                    <p className="text-[13px] text-faint">{o.type}</p>
                   </div>
-                  <span className="shrink-0 text-[15px] font-semibold text-[#17150f]">{o.price}</span>
+                  <span className="shrink-0 text-[15px] font-semibold text-ink">{o.price}</span>
                 </li>
               ))}
             </ul>
-            <p className="text-[13px] text-[#8b867b]">Example offers and prices. You set your own.</p>
+            <p className="text-[13px] text-faint">Example offers and prices. You set your own.</p>
           </Card>
         </div>
       </Section>
 
       {related.length > 0 && (
-        <Section className="bg-white">
+        <Section className="bg-sheet">
           <SectionHeading title="Similar templates" />
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {related.map((t) => (

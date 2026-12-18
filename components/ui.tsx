@@ -3,10 +3,9 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 /**
- * The Garage Offices site's own look: light and warm, with Garage gold as the accent, so it reads as its own
- * product site rather than the dark app. Colours are written as Tailwind arbitrary values, like the rest of the repo.
- *
- * ink #17150f · muted #6b665c · page #fbf8f1 · surface #ffffff · line #ebe4d3 · gold #f2c230 · gold text #8a6500
+ * The Garage Offices look, "night notebook": near-black ruled paper, one Garage-yellow margin rule, ivory ink.
+ * Tokens live in app/globals.css (paper, sheet, rule, line, ink, graphite, faint, marker, amber).
+ * Yellow is reserved for the primary action, the current choice and stamps.
  */
 export const PAGE_X = "px-5 sm:px-8 lg:px-16 xl:px-[112px]";
 
@@ -30,26 +29,21 @@ export function Section({
   );
 }
 
-export function Eyebrow({ children, className }: { children: ReactNode; className?: string }) {
-  return (
-    <span
-      className={cn(
-        "inline-flex w-fit items-center rounded-full bg-[#f2c230]/20 px-3 py-1 text-[12px] font-semibold uppercase tracking-[0.12em] text-[#8a6500]",
-        className
-      )}
-    >
-      {children}
-    </span>
-  );
+/** A small stamped label. Use for status (Pending, Default, Added), never above a heading. */
+export function Stamp({ children, className }: { children: ReactNode; className?: string }) {
+  return <span className={cn("stamp text-[11px] text-amber", className)}>{children}</span>;
 }
 
+/** Kept for existing callers; renders as an inline stamp. */
+export const Eyebrow = Stamp;
+
 export function SectionHeading({
-  eyebrow,
   title,
   body,
   center,
   className,
 }: {
+  /** Ignored: the notebook look has no labels above headings. */
   eyebrow?: string;
   title: ReactNode;
   body?: ReactNode;
@@ -59,23 +53,26 @@ export function SectionHeading({
   return (
     <div
       className={cn(
-        "mb-10 flex max-w-[720px] flex-col gap-4 sm:mb-14",
+        "mb-10 flex max-w-[760px] flex-col gap-4 sm:mb-14",
         center && "mx-auto items-center text-center",
         className
       )}
     >
-      {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
-      <h2 className="text-[30px] font-bold leading-[1.12] tracking-[-1px] text-[#17150f] sm:text-[42px]">{title}</h2>
-      {body && <p className="text-[16px] leading-[26px] text-[#6b665c] sm:text-[18px] sm:leading-[30px]">{body}</p>}
+      <h2 className="text-balance text-[32px] font-bold leading-[1.08] tracking-[-0.03em] text-ink sm:text-[46px]">
+        {title}
+      </h2>
+      {body && (
+        <p className="max-w-[62ch] text-[16px] leading-[28px] text-graphite sm:text-[18px] sm:leading-[32px]">{body}</p>
+      )}
     </div>
   );
 }
 
 const BUTTON_STYLES = {
-  primary: "bg-[#17150f] text-white hover:bg-[#2b281f]",
-  gold: "bg-[#f2c230] text-[#17150f] hover:bg-[#f5cd52]",
-  outline: "border border-[#d9d1bd] bg-white text-[#17150f] hover:border-[#17150f]",
-  ghost: "text-[#17150f] hover:bg-[#17150f]/5",
+  primary: "bg-marker text-black hover:bg-amber",
+  gold: "bg-marker text-black hover:bg-amber",
+  outline: "border border-line bg-transparent text-ink hover:border-marker hover:text-marker",
+  ghost: "text-ink underline decoration-line underline-offset-[6px] hover:decoration-marker",
 } as const;
 
 export function ButtonLink({
@@ -95,10 +92,10 @@ export function ButtonLink({
     <Link
       href={href}
       className={cn(
-        "inline-flex shrink-0 items-center justify-center gap-2 rounded-full font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f2c230] focus-visible:ring-offset-2",
+        "inline-flex shrink-0 items-center justify-center gap-2 rounded-[6px] font-semibold transition-colors duration-200",
         size === "sm" && "h-9 px-4 text-[13px]",
         size === "md" && "h-11 px-6 text-[14px]",
-        size === "lg" && "h-13 px-7 text-[15px]",
+        size === "lg" && "h-[52px] px-7 text-[16px]",
         BUTTON_STYLES[variant],
         className
       )}
@@ -108,6 +105,7 @@ export function ButtonLink({
   );
 }
 
+/** A note on the page: a raised sheet with a hairline edge. */
 export function Card({ className, children }: { className?: string; children: ReactNode }) {
-  return <div className={cn("rounded-[24px] border border-[#ebe4d3] bg-white p-6 sm:p-7", className)}>{children}</div>;
+  return <div className={cn("rounded-[10px] border border-rule bg-sheet p-6 sm:p-7", className)}>{children}</div>;
 }

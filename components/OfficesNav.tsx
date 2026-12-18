@@ -13,16 +13,16 @@ import { ButtonLink, Container } from "./ui";
 export function OfficesWordmark({ className }: { className?: string }) {
   return (
     <span className={cn("flex items-center gap-2.5", className)}>
-      <span className="flex size-8 items-center justify-center rounded-[10px] bg-[#17150f]">
+      <span className="flex size-8 items-center justify-center rounded-[7px] bg-marker">
         {/* Three stacked bars, echoing the Garage door mark. */}
         <span className="flex flex-col gap-[3px]">
-          <span className="block h-[3px] w-4 rounded-full bg-[#f2c230]" />
-          <span className="block h-[3px] w-4 rounded-full bg-[#f2c230]" />
-          <span className="block h-[3px] w-4 rounded-full bg-[#f2c230]" />
+          <span className="block h-[3px] w-4 rounded-full bg-black" />
+          <span className="block h-[3px] w-4 rounded-full bg-black" />
+          <span className="block h-[3px] w-4 rounded-full bg-black" />
         </span>
       </span>
-      <span className="text-[17px] font-bold tracking-[-0.3px] text-[#17150f]">
-        Garage <span className="font-medium text-[#6b665c]">Offices</span>
+      <span className="text-[17px] font-bold tracking-[-0.3px] text-ink">
+        Garage <span className="font-medium text-graphite">Offices</span>
       </span>
     </span>
   );
@@ -44,7 +44,7 @@ export default function OfficesNav() {
     <header
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-all duration-300",
-        scrolled || open ? "border-b border-[#ebe4d3] bg-[#fbf8f1]/90 backdrop-blur-xl" : "bg-transparent"
+        scrolled || open ? "border-b border-rule bg-paper/90 backdrop-blur-xl" : "bg-transparent"
       )}
     >
       <Container className="flex h-[68px] items-center justify-between gap-6">
@@ -57,7 +57,7 @@ export default function OfficesNav() {
             <Link
               key={l.href}
               href={l.href}
-              className="rounded-full px-4 py-2 text-[14px] font-medium text-[#4a463e] transition-colors hover:bg-[#17150f]/5 hover:text-[#17150f]"
+              className="rounded-full px-4 py-2 text-[14px] font-medium text-graphite transition-colors hover:bg-ink/5 hover:text-ink"
             >
               {l.label}
             </Link>
@@ -67,14 +67,14 @@ export default function OfficesNav() {
         <div className="hidden items-center gap-2 md:flex">
           {session ? (
             <>
-              <span className="max-w-[200px] truncate px-2 text-[13px] text-[#6b665c]">{session.email}</span>
+              <span className="max-w-[200px] truncate px-2 text-[13px] text-graphite">{session.email}</span>
               <ButtonLink href={SIGN_IN_HREF} variant="outline" size="sm">
                 Dashboard
               </ButtonLink>
               <button
                 type="button"
                 onClick={clearSession}
-                className="h-9 rounded-full px-4 text-[13px] font-semibold text-[#17150f] hover:bg-[#17150f]/5"
+                className="h-9 rounded-full px-4 text-[13px] font-semibold text-ink hover:bg-ink/5"
               >
                 Sign out
               </button>
@@ -91,7 +91,7 @@ export default function OfficesNav() {
 
         <button
           type="button"
-          className="flex size-10 items-center justify-center rounded-full border border-[#d9d1bd] bg-white text-[#17150f] md:hidden"
+          className="flex size-10 items-center justify-center rounded-full border border-line bg-sheet text-ink md:hidden"
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
@@ -107,7 +107,7 @@ export default function OfficesNav() {
               key={l.href}
               href={l.href}
               onClick={() => setOpen(false)}
-              className="rounded-xl px-3 py-3 text-[15px] font-medium text-[#4a463e] hover:bg-[#17150f]/5"
+              className="rounded-xl px-3 py-3 text-[15px] font-medium text-graphite hover:bg-ink/5"
             >
               {l.label}
             </Link>
@@ -122,7 +122,7 @@ export default function OfficesNav() {
               <button
                 type="button"
                 onClick={clearSession}
-                className="h-11 rounded-full border border-[#d9d1bd] bg-white text-[14px] font-semibold text-[#17150f]"
+                className="h-11 rounded-full border border-line bg-sheet text-[14px] font-semibold text-ink"
               >
                 Sign out
               </button>

@@ -27,8 +27,8 @@ function defaultOffice(orgs: MyOffice[]) {
 }
 
 const FIELD =
-  "h-12 w-full rounded-xl border border-[#d9d1bd] bg-white px-4 text-[15px] text-[#17150f] outline-none placeholder:text-[#a39d8f] focus:border-[#17150f]";
-const LABEL = "text-[12px] font-semibold uppercase tracking-[0.08em] text-[#6b665c]";
+  "h-12 w-full rounded-xl border border-line bg-sheet px-4 text-[15px] text-ink outline-none placeholder:text-faint focus:border-marker";
+const LABEL = "text-[12px] font-semibold uppercase tracking-[0.08em] text-graphite";
 
 export default function OfficePicker({
   me,
@@ -64,7 +64,7 @@ export default function OfficePicker({
   const tab = (active: boolean) =>
     cn(
       "flex items-center justify-center gap-2 rounded-xl py-2.5 text-[14px] font-semibold transition-colors",
-      active ? "bg-[#17150f] text-white" : "text-[#6b665c] hover:bg-[#17150f]/5 hover:text-[#17150f]"
+      active ? "bg-marker text-black" : "text-graphite hover:bg-ink/5 hover:text-ink"
     );
 
   return (
@@ -73,14 +73,14 @@ export default function OfficePicker({
         <h1 className="text-[32px] font-bold tracking-[-1px] sm:text-[40px]">
           {mode === "select" ? "Choose your office" : "Create a new office"}
         </h1>
-        <p className="mt-2 text-[15px] text-[#6b665c]">
+        <p className="mt-2 text-[15px] text-graphite">
           {mode === "select"
             ? `Pick an office you're in, or create a new one, for ${me.email}.`
             : `Free on the Starter plan. Then add templates for everything you run${templateName ? `, starting with ${templateName}` : ""}.`}
         </p>
       </div>
 
-      <div role="tablist" aria-label="Office" className="grid grid-cols-2 gap-1 rounded-2xl border border-[#ebe4d3] bg-white p-1">
+      <div role="tablist" aria-label="Office" className="grid grid-cols-2 gap-1 rounded-2xl border border-rule bg-sheet p-1">
         <button type="button" role="tab" aria-selected={mode === "select"} onClick={() => setMode("select")} className={tab(mode === "select")}>
           <Building2 className="h-4 w-4" /> Select existing office
         </button>
@@ -93,7 +93,7 @@ export default function OfficePicker({
         <div className="flex flex-col gap-5">
           <div className="flex items-center justify-between">
             <span className={LABEL}>Your offices ({orgs.filter((o) => !isPending(o)).length})</span>
-            <span className="text-[12px] text-[#a39d8f]">Click to select, double-click to open</span>
+            <span className="text-[12px] text-faint">Click to select, double-click to open</span>
           </div>
 
           <div className="grid gap-3 sm:grid-cols-2">
@@ -111,16 +111,16 @@ export default function OfficePicker({
                   onDoubleClick={() => enter(o)}
                   aria-pressed={isSelected}
                   className={cn(
-                    "relative flex flex-col justify-between gap-4 rounded-2xl border bg-white p-4 text-left transition-colors",
+                    "relative flex flex-col justify-between gap-4 rounded-2xl border bg-sheet p-4 text-left transition-colors",
                     pending
-                      ? "cursor-not-allowed border-[#ebe4d3] opacity-60"
+                      ? "cursor-not-allowed border-rule opacity-60"
                       : isSelected
-                        ? "border-[#17150f] ring-2 ring-[#f2c230]"
-                        : "border-[#ebe4d3] hover:border-[#17150f]"
+                        ? "border-marker ring-2 ring-marker"
+                        : "border-rule hover:border-marker"
                   )}
                 >
                   <div className="flex items-start justify-between gap-2">
-                    <span className="flex size-11 items-center justify-center overflow-hidden rounded-xl bg-[#17150f] text-[#f2c230]">
+                    <span className="flex size-11 items-center justify-center overflow-hidden rounded-[8px] border border-line bg-sheet-2 text-marker">
                       {o.icon ? (
                         // eslint-disable-next-line @next/next/no-img-element
                         <img src={o.icon} alt="" className="size-full object-cover" />
@@ -132,18 +132,18 @@ export default function OfficePicker({
                     </span>
                     <span className="flex items-center gap-1.5">
                       {pending ? (
-                        <span className="rounded bg-[#ebe4d3] px-1.5 py-0.5 text-[10px] font-bold uppercase text-[#6b665c]">
+                        <span className="rounded bg-rule px-1.5 py-0.5 text-[10px] font-bold uppercase text-graphite">
                           Pending approval
                         </span>
                       ) : isHq(o) ? (
-                        <span className="rounded bg-[#f2c230]/25 px-1.5 py-0.5 text-[10px] font-bold uppercase text-[#8a6500]">
+                        <span className="rounded bg-marker/15 px-1.5 py-0.5 text-[10px] font-bold uppercase text-marker">
                           Default HQ
                         </span>
                       ) : null}
                       <span
                         className={cn(
                           "flex size-5 items-center justify-center rounded-full border",
-                          isSelected ? "border-[#17150f] bg-[#17150f] text-white" : "border-[#d9d1bd]"
+                          isSelected ? "border-marker bg-marker text-black" : "border-line"
                         )}
                       >
                         {isSelected && <Check className="h-3 w-3" strokeWidth={3} />}
@@ -152,12 +152,12 @@ export default function OfficePicker({
                   </div>
                   <span className="flex flex-col gap-1">
                     <span className="truncate text-[15px] font-semibold">{o.name}</span>
-                    <span className="flex items-center gap-1.5 text-[12px] text-[#6b665c]">
-                      <Role className="h-3 w-3 text-[#8a6500]" /> {roleLabel(o)}
+                    <span className="flex items-center gap-1.5 text-[12px] text-graphite">
+                      <Role className="h-3 w-3 text-marker" /> {roleLabel(o)}
                     </span>
                   </span>
                   {entering === o.id && (
-                    <span className="absolute inset-0 flex items-center justify-center rounded-2xl bg-white/70">
+                    <span className="absolute inset-0 flex items-center justify-center rounded-2xl bg-paper/70">
                       <Loader2 className="h-5 w-5 animate-spin" />
                     </span>
                   )}
@@ -168,18 +168,18 @@ export default function OfficePicker({
             <button
               type="button"
               onClick={() => setMode("create")}
-              className="flex min-h-[140px] flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-[#d9d1bd] bg-white p-5 text-center hover:border-[#17150f]"
+              className="flex min-h-[140px] flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-line bg-sheet p-5 text-center hover:border-marker"
             >
-              <span className="flex size-10 items-center justify-center rounded-full bg-[#f2c230]/25 text-[#8a6500]">
+              <span className="flex size-10 items-center justify-center rounded-full bg-marker/15 text-marker">
                 <Plus className="h-5 w-5" />
               </span>
               <span className="text-[14px] font-semibold">Add office</span>
-              <span className="text-[12px] text-[#a39d8f]">Create a new one</span>
+              <span className="text-[12px] text-faint">Create a new one</span>
             </button>
           </div>
 
           {error && (
-            <p role="alert" className="text-[13px] text-[#b42318]">
+            <p role="alert" className="text-[13px] text-danger">
               {error}
             </p>
           )}
@@ -187,7 +187,7 @@ export default function OfficePicker({
             type="button"
             disabled={!selected || Boolean(entering)}
             onClick={() => selected && enter(selected)}
-            className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#17150f] text-[14px] font-semibold text-white hover:bg-[#2b281f] disabled:opacity-50"
+            className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-marker text-[14px] font-semibold text-black hover:bg-amber disabled:opacity-50"
           >
             {entering ? (
               <>
@@ -248,7 +248,7 @@ function CreateOffice({
   }
 
   return (
-    <form onSubmit={create} className="flex flex-col gap-5 rounded-[24px] border border-[#ebe4d3] bg-white p-6 sm:p-7">
+    <form onSubmit={create} className="flex flex-col gap-5 rounded-[12px] border border-rule bg-sheet p-6 sm:p-7">
       <label className="flex flex-col gap-1.5">
         <span className={LABEL}>Office name</span>
         <input required minLength={2} value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Sunrise Tutorials" className={FIELD} />
@@ -257,7 +257,7 @@ function CreateOffice({
         <label className="flex flex-col gap-1.5">
           <span className={LABEL}>Category (optional)</span>
           <span className="relative">
-            <select value={category} onChange={(e) => setCategory(e.target.value)} className={cn(FIELD, "appearance-none pr-10", !category && "text-[#a39d8f]")}>
+            <select value={category} onChange={(e) => setCategory(e.target.value)} className={cn(FIELD, "appearance-none pr-10", !category && "text-faint")}>
               <option value="">Select a category…</option>
               {categories.map((c) => (
                 <option key={c} value={c}>
@@ -265,31 +265,31 @@ function CreateOffice({
                 </option>
               ))}
             </select>
-            <ChevronDown className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#a39d8f]" />
+            <ChevronDown className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-faint" />
           </span>
         </label>
       )}
       <label className="flex flex-col gap-1.5">
         <span className="flex justify-between">
           <span className={LABEL}>Description (optional)</span>
-          <span className="text-[12px] text-[#a39d8f]">{description.length}/280</span>
+          <span className="text-[12px] text-faint">{description.length}/280</span>
         </span>
         <textarea
           value={description}
           maxLength={280}
           onChange={(e) => setDescription(e.target.value)}
           placeholder="What you teach, sell or run here"
-          className="h-24 w-full resize-none rounded-xl border border-[#d9d1bd] bg-white p-4 text-[15px] outline-none placeholder:text-[#a39d8f] focus:border-[#17150f]"
+          className="h-24 w-full resize-none rounded-xl border border-line bg-sheet p-4 text-[15px] outline-none placeholder:text-faint focus:border-marker"
         />
       </label>
       {error && (
-        <p role="alert" className="text-[13px] text-[#b42318]">
+        <p role="alert" className="text-[13px] text-danger">
           {error}
         </p>
       )}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#ebe4d3] pt-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-rule pt-5">
         {canGoBack ? (
-          <button type="button" onClick={onBack} className="text-[14px] font-semibold text-[#6b665c] hover:text-[#17150f]">
+          <button type="button" onClick={onBack} className="text-[14px] font-semibold text-graphite hover:text-ink">
             Back to your offices
           </button>
         ) : (
@@ -298,7 +298,7 @@ function CreateOffice({
         <button
           type="submit"
           disabled={name.trim().length < 2 || saving}
-          className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[#17150f] px-7 text-[14px] font-semibold text-white hover:bg-[#2b281f] disabled:opacity-50"
+          className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-marker px-7 text-[14px] font-semibold text-black hover:bg-amber disabled:opacity-50"
         >
           {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : "Create office & continue"}
         </button>

@@ -1,18 +1,124 @@
 @import "tailwindcss";
 
+/*
+ * Night notebook: near-black paper with faint ruled lines, one Garage-yellow margin rule, ivory ink.
+ * Yellow (marker) is reserved for the primary action, the current choice and stamps.
+ */
 @theme {
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --font-hand: var(--font-kalam), "Segoe Print", cursive;
+
+  --color-paper: #0c0c0e; /* page */
+  --color-sheet: #131318; /* raised surface: notes, dialogs, panels */
+  --color-sheet-2: #1a1a22; /* hover / inset */
+  --color-rule: #23232c; /* ruled lines and hairlines */
+  --color-line: #34343f; /* stronger borders, inputs */
+  --color-ink: #f2efe6; /* body text */
+  --color-graphite: #b3b0a7; /* secondary text */
+  --color-faint: #8a877f; /* tertiary text */
+  --color-marker: #fbd10d; /* Garage yellow */
+  --color-amber: #fba70a; /* Garage amber: hover, stamps */
+  --color-danger: #ff7b6b;
+  --color-ok: #5fd39a;
+
+  --rule: 32px; /* the notebook's line height */
 }
 
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  color-scheme: dark;
+  background: var(--color-paper);
+}
+
+body {
+  font-feature-settings: "ss01", "cv11";
+}
+
+/* Faint ruled lines, like a black exercise notebook. */
+.ruled {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent calc(var(--rule) - 1px),
+    var(--color-rule) calc(var(--rule) - 1px),
+    var(--color-rule) var(--rule)
+  );
+}
+
+/* The yellow margin rule. Put it on a relative container; the line sits at --margin from the left. */
+.margin-rule::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--margin, 0px);
+  width: 2px;
+  background: var(--color-marker);
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+/* A rubber stamp: bordered caps, slightly rotated. */
+.stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  border: 2px solid currentColor;
+  border-radius: 4px;
+  padding: 0.25em 0.7em;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transform: rotate(-4deg);
+}
+
+/* Ink lands on the page once: used for the notes list in the hero. */
+@keyframes write-in {
+  from {
+    clip-path: inset(0 100% 0 0);
+    opacity: 0.2;
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+  }
+}
+.write-in {
+  animation: write-in 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes stamp-in {
+  from {
+    transform: rotate(-4deg) scale(1.6);
+    opacity: 0;
+  }
+  to {
+    transform: rotate(-4deg) scale(1);
+    opacity: 1;
+  }
+}
+.stamp-in {
+  animation: stamp-in 420ms cubic-bezier(0.2, 1.4, 0.4, 1) both;
 }
 
 ::selection {
-  background: #f2c230;
-  color: #17150f;
+  background: var(--color-marker);
+  color: #000;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-marker);
+  outline-offset: 3px;
+}
+
+* {
+  scrollbar-color: var(--color-line) var(--color-paper);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
 }
 
 @media (prefers-reduced-motion: reduce) {
