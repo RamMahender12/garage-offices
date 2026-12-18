@@ -31,7 +31,7 @@ export function Section({
 
 /** A small stamped label. Use for status (Pending, Default, Added), never above a heading. */
 export function Stamp({ children, className }: { children: ReactNode; className?: string }) {
-  return <span className={cn("stamp text-[11px] text-amber", className)}>{children}</span>;
+  return <span className={cn("stamp whitespace-nowrap text-[11px] text-amber", className)}>{children}</span>;
 }
 
 /** Kept for existing callers; renders as an inline stamp. */
@@ -62,7 +62,7 @@ export function SectionHeading({
         {title}
       </h2>
       {body && (
-        <p className="max-w-[62ch] text-[16px] leading-[28px] text-graphite sm:text-[18px] sm:leading-[32px]">{body}</p>
+        <p className="max-w-[62ch] text-[16px] leading-[32px] text-graphite sm:text-[18px]">{body}</p>
       )}
     </div>
   );

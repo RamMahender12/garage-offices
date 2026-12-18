@@ -77,7 +77,7 @@ export function HowItWorks() {
   return (
     <Section id="how-it-works">
       <SectionHeading title="Open your office in four steps" />
-      <ol className="margin-rule relative grid gap-0 [--margin:19px]">
+      <ol className="margin-rule relative grid gap-0 [--margin:19px] [--margin-color:var(--color-line)]">
         {STEPS.map((s, i) => (
           <li key={s.title} className="relative grid grid-cols-[40px_1fr] gap-6 pb-10 last:pb-0 sm:grid-cols-[40px_260px_1fr]">
             <span className="relative z-10 flex size-10 items-center justify-center rounded-full bg-marker font-mono text-[15px] font-bold text-black">

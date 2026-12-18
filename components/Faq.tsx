@@ -8,7 +8,7 @@ export default function Faq({ faqs = FAQS }: { faqs?: { q: string; a: string }[]
     <Section id="faq">
       <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
         <SectionHeading eyebrow="FAQ" title="Questions, answered" className="mb-0 sm:mb-0" />
-        <div className="divide-y divide-rule rounded-[12px] border border-rule bg-sheet px-6 sm:px-8">
+        <div className="divide-y divide-dashed divide-rule border-y border-line">
           {faqs.map((f) => (
             <details key={f.q} className="group">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-[16px] font-semibold text-ink [&::-webkit-details-marker]:hidden">

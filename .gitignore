@@ -27,3 +27,7 @@ yarn-error.log*
 
 # typescript
 *.tsbuildinfo
+
+# Local analysis and design-tool working files
+.ua/
+.impeccable/

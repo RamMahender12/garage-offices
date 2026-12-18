@@ -115,7 +115,7 @@ export default function OfficeTemplates({
             type="button"
             onClick={() => setPicking((v) => !v)}
             aria-expanded={picking}
-            className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full border border-line bg-sheet px-4 text-[13px] font-semibold hover:border-marker"
+            className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-[6px] border border-line bg-sheet px-4 text-[13px] font-semibold hover:border-marker"
           >
             {picking ? (
               "Cancel"
@@ -145,7 +145,7 @@ export default function OfficeTemplates({
             const isEditing = editingSlug === t.slug || needsSetup;
 
             return (
-              <div key={t.slug} className="rounded-2xl border border-rule bg-sheet p-5">
+              <div key={t.slug} className="rounded-[10px] border border-rule bg-sheet p-5">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="flex items-center gap-3">
                     <TemplateIcon name={t.icon} accent={t.accent} />
@@ -153,11 +153,11 @@ export default function OfficeTemplates({
                       <div className="flex flex-wrap items-center gap-2">
                         <h3 className="text-[16px] font-bold">{t.name}</h3>
                         {needsSetup ? (
-                          <span className="rounded-full bg-marker/15 px-2.5 py-0.5 text-[11px] font-semibold text-marker">
+                          <span className="stamp whitespace-nowrap text-[10px] text-amber">
                             Basic fields required
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1 rounded-full bg-ok/15 px-2.5 py-0.5 text-[11px] font-semibold text-ok">
+                          <span className="stamp whitespace-nowrap text-[10px] text-ok">
                             <Check className="h-3 w-3" /> Saved
                           </span>
                         )}
@@ -169,7 +169,7 @@ export default function OfficeTemplates({
                   <div className="flex items-center gap-1">
                     <Link
                       href={`/dashboard/customize?${new URLSearchParams({ office: orgId, template: t.slug, name: officeName })}`}
-                      className="inline-flex h-8 items-center gap-1.5 rounded-full bg-marker px-3 text-[12px] font-semibold text-black hover:bg-amber"
+                      className="inline-flex h-8 items-center gap-1.5 rounded-[6px] bg-marker px-3 text-[12px] font-semibold text-black hover:bg-amber"
                     >
                       <Paintbrush className="h-3 w-3" /> Customize
                     </Link>
@@ -177,7 +177,7 @@ export default function OfficeTemplates({
                       <button
                         type="button"
                         onClick={() => setEditingSlug(t.slug)}
-                        className="inline-flex h-8 items-center gap-1.5 rounded-full border border-line bg-sheet px-3 text-[12px] font-semibold text-ink hover:border-marker"
+                        className="inline-flex h-8 items-center gap-1.5 rounded-[6px] border border-line bg-sheet px-3 text-[12px] font-semibold text-ink hover:border-marker"
                       >
                         <Pencil className="h-3 w-3" /> Edit fields
                       </button>
@@ -252,7 +252,7 @@ function TemplatePickerGrid({
             aria-selected={category === f.id}
             onClick={() => onCategoryChange(f.id)}
             className={cn(
-              "rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-colors",
+              "rounded-[6px] px-3.5 py-1.5 text-[13px] font-medium transition-colors",
               category === f.id
                 ? "bg-marker text-black"
                 : "border border-rule bg-sheet text-graphite hover:border-line"
@@ -271,12 +271,12 @@ function TemplatePickerGrid({
               key={t.slug}
               type="button"
               onClick={() => onSelect(t)}
-              className="group flex flex-col justify-between gap-3 rounded-2xl border border-rule bg-sheet p-4 text-left transition-all hover:border-marker hover:shadow-[0_12px_30px_-20px_rgba(23,21,15,0.35)]"
+              className="group flex flex-col justify-between gap-3 rounded-[10px] border border-rule bg-paper p-4 text-left transition-colors hover:border-marker"
             >
               <div className="flex w-full items-start justify-between gap-2">
                 <TemplateIcon name={t.icon} accent={t.accent} />
                 {catLabel && (
-                  <span className="rounded-full bg-sheet px-2.5 py-0.5 text-[11px] font-medium text-graphite">
+                  <span className="stamp whitespace-nowrap text-[10px] text-amber">
                     {catLabel}
                   </span>
                 )}
@@ -388,7 +388,7 @@ function TemplateFieldsForm({
 
         <button
           type="submit"
-          className="inline-flex h-10 items-center justify-center gap-2 rounded-full bg-marker px-6 text-[13px] font-semibold text-black hover:bg-amber"
+          className="inline-flex h-10 items-center justify-center gap-2 rounded-[6px] bg-marker px-6 text-[13px] font-semibold text-black hover:bg-amber"
         >
           Save template details
         </button>

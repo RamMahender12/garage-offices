@@ -94,10 +94,11 @@ function Heading({ children, big = false }: { children: React.ReactNode; big?: b
 const card: CSSProperties = { background: "var(--card)", border: "1px solid var(--line)", borderRadius: "var(--r)" };
 const muted: CSSProperties = { color: "var(--muted)" };
 
-function Empty() {
+/** Editor-only hint for a section with nothing in it yet. */
+function Empty({ children = "No items yet. Add them in the editor." }: { children?: React.ReactNode }) {
   return (
     <p className="mt-4 p-4 text-[13px]" style={{ ...card, ...muted, borderStyle: "dashed" }}>
-      No items yet. Add them in the editor.
+      {children}
     </p>
   );
 }
@@ -138,7 +139,7 @@ function SectionBlock({ s, site, narrow }: { s: Section; site: Site; narrow: boo
 
   switch (s.type) {
     case "about":
-      return wrap(null);
+      return wrap(s.body ? null : <Empty>Add a few lines about your office in the editor.</Empty>);
     case "offers":
     case "store":
     case "fees":
@@ -260,7 +261,7 @@ function SectionBlock({ s, site, narrow }: { s: Section; site: Site; narrow: boo
         ) : null
       );
     default:
-      return wrap(items.length ? <Rows items={items} /> : null);
+      return wrap(items.length ? <Rows items={items} /> : s.body ? null : <Empty />);
   }
 }
 

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { TEMPLATE_CATEGORIES, templatesIn, type TemplateCategory } from "@/lib/templates";
-import { TemplateCard } from "./TemplateCard";
+import { TemplateRow, TemplateRows } from "./TemplateRow";
 
 /** All templates, filterable by category. */
 export default function TemplatesGallery() {
@@ -32,11 +32,11 @@ export default function TemplatesGallery() {
           </button>
         ))}
       </div>
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <TemplateRows>
         {shown.map((t) => (
-          <TemplateCard key={t.slug} template={t} />
+          <TemplateRow key={t.slug} template={t} />
         ))}
-      </div>
+      </TemplateRows>
     </div>
   );
 }
