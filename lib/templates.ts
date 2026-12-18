@@ -7,11 +7,14 @@
  * services (bookable calls), digital products, Garage Shop products and recurring billing.
  */
 
-export type TemplateCategory = "education" | "coaching" | "business" | "community";
+import { MORE_TEMPLATES } from "./templates-more";
+
+export type TemplateCategory = "education" | "coaching" | "creative" | "business" | "community";
 
 export const TEMPLATE_CATEGORIES: { id: TemplateCategory; label: string }[] = [
   { id: "education", label: "Education" },
   { id: "coaching", label: "Coaching & wellness" },
+  { id: "creative", label: "Creative" },
   { id: "business", label: "Business" },
   { id: "community", label: "Community" },
 ];
@@ -25,7 +28,22 @@ export type TemplateIcon =
   | "yoga"
   | "consultant"
   | "brand"
-  | "creator";
+  | "creator"
+  | "exam"
+  | "language"
+  | "code"
+  | "kids"
+  | "nutrition"
+  | "therapy"
+  | "career"
+  | "lifecoach"
+  | "art"
+  | "camera"
+  | "cooking"
+  | "agency"
+  | "cohort"
+  | "alumni"
+  | "sports";
 
 export type TemplateFieldType = "text" | "textarea" | "number" | "select";
 
@@ -62,7 +80,7 @@ export interface OfficeTemplate {
   preview: { live: string; event: string };
 }
 
-export const OFFICE_TEMPLATES: OfficeTemplate[] = [
+const BASE_TEMPLATES: OfficeTemplate[] = [
   {
     slug: "school",
     name: "School",
@@ -181,7 +199,7 @@ export const OFFICE_TEMPLATES: OfficeTemplate[] = [
   {
     slug: "music-dance-academy",
     name: "Music & dance academy",
-    category: "education",
+    category: "creative",
     icon: "music",
     accent: "#db2777",
     tagline: "Classes, recitals and a store for your academy",
@@ -429,6 +447,8 @@ export const OFFICE_TEMPLATES: OfficeTemplate[] = [
     preview: { live: "Ask me anything, live", event: "Members' meetup, Bengaluru" },
   },
 ];
+
+export const OFFICE_TEMPLATES: OfficeTemplate[] = [...BASE_TEMPLATES, ...MORE_TEMPLATES];
 
 export function getTemplate(slug: string): OfficeTemplate | undefined {
   return OFFICE_TEMPLATES.find((t) => t.slug === slug);
